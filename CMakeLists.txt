@@ -170,7 +170,7 @@ if(BUILD_KDE_FRONTENDS)
     # Tokens and Smart Cards (row 498): the system's PKCS#11 library, through sparky-stereo-hardware's sparky-stereo-pkcs11
     kcoreaddons_add_plugin(kcm_sparky_tokens SOURCES src/desktop/kcm_tokens.cpp src/desktop/tokens.cpp INSTALL_NAMESPACE "plasma/kcms/systemsettings")
     set_target_properties(kcm_sparky_tokens PROPERTIES PREFIX "")
-    target_link_libraries(kcm_sparky_tokens PRIVATE Qt6::Core KF6::KCMUtilsQuick KF6::I18n)
+    target_link_libraries(kcm_sparky_tokens PRIVATE Qt6::Core Qt6::DBus KF6::KCMUtilsQuick KF6::I18n)
     target_compile_options(kcm_sparky_tokens PRIVATE -Wall -Wextra -Wpedantic)
     set_source_files_properties(qml/TokensMain.qml PROPERTIES QT_RESOURCE_ALIAS main.qml)
     qt_add_resources(kcm_sparky_tokens kcm_tokens_ui PREFIX "/kcm/kcm_sparky_tokens" BASE qml FILES qml/TokensMain.qml qml/TokensPage.qml qml/TokenSoftwareView.qml)

@@ -185,6 +185,9 @@ ColumnLayout {
 
     Kirigami.PromptDialog {
         id: confirmDialog
+        // System Settings gives a page no applicationWindow(), so Kirigami leaves a dialog without a parent and open()
+        // shows nothing; KDE's own Users page parents its dialogs the same way (kcm_users)
+        parent: view.QQC2.Overlay.overlay
         property var soft: null
         title: soft ? i18nd("kcm_sparky_tokens", "Install %1", soft.product) : ""
         subtitle: soft ? (i18nd("kcm_sparky_tokens", "%1 will be downloaded from %2 (%3).", view.sizeText(soft.size), soft.publisher, soft.url)
@@ -195,6 +198,7 @@ ColumnLayout {
     }
     Kirigami.PromptDialog {
         id: licenceDialog
+        parent: view.QQC2.Overlay.overlay
         property string softwareId: ""
         property string licenceText: ""
         property string terms: ""
@@ -222,6 +226,7 @@ ColumnLayout {
     }
     Kirigami.PromptDialog {
         id: removeDialog
+        parent: view.QQC2.Overlay.overlay
         property var soft: null
         title: soft ? i18nd("kcm_sparky_tokens", "Remove %1", soft.product) : ""
         subtitle: i18nd("kcm_sparky_tokens", "The token stops working on this computer until its software is installed again.")

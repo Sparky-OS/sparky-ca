@@ -3,6 +3,7 @@
 #pragma once
 #include <QObject>
 #include <QVariantList>
+#include <QStringList>
 #include <QVariantMap>
 #include <functional>
 
@@ -61,6 +62,9 @@ Q_SIGNALS:
     void softwareMessageChanged();
     void fetched(const QString &id);
     void licenceRead(const QString &id, const QString &text, const QString &path, const QString &terms);
+
+private Q_SLOTS:
+    void networkPropertiesChanged(const QString &interface, const QVariantMap &changed, const QStringList &invalidated);
 
 private:
     void run(const QString &program, const QStringList &arguments, std::function<void(int, const QByteArray &, const QByteArray &)> done);

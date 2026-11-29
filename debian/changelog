@@ -1,3 +1,18 @@
+sparky-ca (2.0.9) forky; urgency=medium
+
+  * Token software: the confirmation, the maker's licence and the removal
+    dialogs open in System Settings (row 498, continuation 3). System
+    Settings gives a page no applicationWindow(), so Kirigami left each
+    dialog without a parent and Install, Update and Remove showed nothing;
+    each dialog is parented to the window's overlay, as KDE's own Users page
+    does.
+  * Token software: the metered note follows NetworkManager while the page
+    is open (its PropertiesChanged for Metered, and the service starting or
+    stopping), so a connection that becomes metered, or stops being metered,
+    after the page was opened is said in the next confirmation.
+
+ -- Daniel Ramos (Capitain Jack) <Capitain_Jack@yahoo.com>  Sun, 29 Nov 2026 18:00:00 +0000
+
 sparky-ca (2.0.8) forky; urgency=medium
 
   * Tokens and Smart Cards gains a second tab, Token software (row 498,

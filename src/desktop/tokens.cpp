@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "tokens.h"
 #include <KLocalizedString>
+#include <QDBusConnection>
+#include <QDBusServiceWatcher>
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -22,6 +24,25 @@ TokenSettings::TokenSettings(QObject *parent, const QVariantList &args)
     }
     refresh();
     refreshSoftware();
+    // The metered note follows NetworkManager while the page is open: a connection that becomes metered, or stops
+    // being metered, after the page was opened is said in the next confirmation (row 498, continuation 3)
+    auto bus = QDBusConnection::systemBus();
+    bus.connect(QStringLiteral("org.freedesktop.NetworkManager"), QStringLiteral("/org/freedesktop/NetworkManager"),
+                QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("PropertiesChanged"), this,
+                SLOT(networkPropertiesChanged(QString, QVariantMap, QStringList)));
+    auto watcher = new QDBusServiceWatcher(QStringLiteral("org.freedesktop.NetworkManager"), bus, QDBusServiceWatcher::WatchForOwnerChange, this);
+    connect(watcher, &QDBusServiceWatcher::serviceOwnerChanged, this, [this] {
+        if (!m_softwareBusy)
+            refreshSoftware();
+    });
+}
+
+void TokenSettings::networkPropertiesChanged(const QString &interface, const QVariantMap &changed, const QStringList &invalidated)
+{
+    // while a fetch, install or remove runs, the list is read again when it ends
+    if (interface == QLatin1String("org.freedesktop.NetworkManager") && !m_softwareBusy
+        && (changed.contains(QStringLiteral("Metered")) || invalidated.contains(QStringLiteral("Metered"))))
+        refreshSoftware();
 }
 
 bool TokenSettings::helperFound() const
