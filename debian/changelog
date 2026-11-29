@@ -10,6 +10,10 @@ sparky-ca (2.0.9) forky; urgency=medium
     is open (its PropertiesChanged for Metered, and the service starting or
     stopping), so a connection that becomes metered, or stops being metered,
     after the page was opened is said in the next confirmation.
+  * Token software: a row's buttons wrap. In one row, Remove, Open the
+    maker's token manager and PJeOffice Pro settings did not fit a card at
+    System Settings' first window size in Portuguese: the last button was
+    cut at the card's edge and the card's text ran past it.
 
  -- Daniel Ramos (Capitain Jack) <Capitain_Jack@yahoo.com>  Sun, 29 Nov 2026 18:00:00 +0000
 

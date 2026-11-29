@@ -148,7 +148,11 @@ ColumnLayout {
                     font: Kirigami.Theme.smallFont
                     text: card.soft ? i18nd("kcm_sparky_tokens", "Installing accepts %1's licence for it, shown before it is installed. %2", card.soft.maker, view.termsText(card.soft.terms_code)) : ""
                 }
-                RowLayout {
+                // the buttons wrap: in a row they did not fit a card at System Settings' first size in pt_BR, and pushed the
+                // card's text past its edge (row 498, continuation 3)
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.smallSpacing
                     visible: !!card.soft
                     QQC2.Button {
                         objectName: "installButton"
