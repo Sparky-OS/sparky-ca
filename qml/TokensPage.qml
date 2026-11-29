@@ -189,16 +189,18 @@ KCM.SimpleKCM {
                 checked: page.selection === "auto"
                 onToggled: if (checked) page.selection = "auto"
             }
-            Repeater {
-                model: page.libraries.filter(l => l.installed)
-                delegate: QQC2.RadioButton {
-                    required property var modelData
-                    QQC2.ButtonGroup.group: choices
-                    enabled: !page.byHand
-                    text: i18nd("kcm_sparky_tokens", "%1, by %2 (%3)", modelData.name, modelData.maker,
-                                modelData.kind === "free" ? i18nd("kcm_sparky_tokens", "free") : i18nd("kcm_sparky_tokens", "closed"))
-                    checked: page.selection === "library:" + modelData.id
-                    onToggled: if (checked) page.selection = "library:" + modelData.id
+            ColumnLayout {
+                Repeater {
+                    model: page.libraries.filter(l => l.installed)
+                    delegate: QQC2.RadioButton {
+                        required property var modelData
+                        QQC2.ButtonGroup.group: choices
+                        enabled: !page.byHand
+                        text: i18nd("kcm_sparky_tokens", "%1, by %2 (%3)", modelData.name, modelData.maker,
+                                    modelData.kind === "free" ? i18nd("kcm_sparky_tokens", "free") : i18nd("kcm_sparky_tokens", "closed"))
+                        checked: page.selection === "library:" + modelData.id
+                        onToggled: if (checked) page.selection = "library:" + modelData.id
+                    }
                 }
             }
             RowLayout {
