@@ -22,14 +22,14 @@ static QJsonObject shown(QQuickItem *item, QObject *tokens)
     QJsonArray missing;
     for (auto child : item->findChildren<QQuickItem *>(QStringLiteral("missingLibrary")))
         missing.append(child->property("text").toString());
-    QJsonArray slots;
+    QJsonArray readBack;
     for (auto child : item->findChildren<QQuickItem *>(QStringLiteral("readBackSlot")))
-        slots.append(child->property("text").toString());
+        readBack.append(child->property("text").toString());
     auto decision = item->findChild<QQuickItem *>(QStringLiteral("decision"));
     auto error = item->findChild<QQuickItem *>(QStringLiteral("errorMessage"));
     return {{"decision", decision ? decision->property("text").toString() : QString()},
             {"missing", missing},
-            {"readBack", slots},
+            {"readBack", readBack},
             {"error", tokens->property("error").toString()},
             {"errorShown", error && error->isVisible()}};
 }
