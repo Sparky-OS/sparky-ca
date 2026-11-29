@@ -1,7 +1,7 @@
 {
   "format": 1,
   "reviewed": "2026-11-29",
-  "how": "One entry per maker's Linux package for a token (row 498). Each is fetched from the address below only when the person installs it, after the size is said; the file's SHA-256 and, for an archive, the package's own SHA-256 inside it are the reviewed values below; the package is installed by apt as the maker ships it, then the hardware layer decides the token's library again. The library ids are sparky-stereo-hardware's (tokens.json). Each figure was read on the date above: the file fetched into an empty folder in a container, summed, listed with dpkg-deb, never run. A new release of a maker means a new entry here, reviewed the same way.",
+  "how": "One entry per maker's Linux package for a token (row 498). Each is fetched from the address below only when the person installs it, after the size is said; the file's SHA-256 and, for an archive, the package's own SHA-256 inside it are the reviewed values below; the package is installed by apt as the maker ships it, then the hardware layer decides the token's library again. The library ids are sparky-stereo-hardware's (tokens.json). Each figure was read on the date above: the file fetched into an empty folder in a container, summed, listed with dpkg-deb, never run. A new release of a maker means a new entry here, reviewed the same way. \"needs\" are packages of the archive a maker's package uses without declaring them; they are installed by apt before it.",
   "software": [
     {
       "id": "safenet-sac",
@@ -34,7 +34,8 @@
         "url": "https://repositorio.serpro.gov.br/drivers/safenet/linux/SafenetAuthenticationClient-BR-10.3_Linux_Ubuntu-RedHat(32-64bits).zip"
       },
       "notes": [],
-      "terms_code": "personal-no-public-server"
+      "terms_code": "personal-no-public-server",
+      "needs": []
     },
     {
       "id": "safesign",
@@ -65,7 +66,8 @@
         "url": "https://repositorio.serpro.gov.br/drivers/safesign/Driver_Safesign_Linux_32bits_64bits.zip"
       },
       "notes": [],
-      "terms_code": "no-third-parties"
+      "terms_code": "no-third-parties",
+      "needs": []
     },
     {
       "id": "dxsafe",
@@ -98,7 +100,8 @@
       "notes": [
         "needs-i386"
       ],
-      "terms_code": "no-licence-text"
+      "terms_code": "no-licence-text",
+      "needs": []
     },
     {
       "id": "watchdata-icp",
@@ -126,7 +129,12 @@
         "own-pcscd",
         "old-package"
       ],
-      "terms_code": "no-licence-text"
+      "terms_code": "no-licence-text",
+      "needs": [
+        "bzip2",
+        "libnss3"
+      ],
+      "needs_why": "Its postinst unpacks its installer with tar's bzip2 filter and its tool registers the module in Firefox with libnss3; its control file names neither (Depends: gcc, make). Without bzip2 the postinst deletes the archive and exits 0 with no library installed (measured on round r1128a)."
     }
   ]
 }

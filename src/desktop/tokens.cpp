@@ -166,6 +166,8 @@ QString TokenSettings::failureText(const QString &code, const QVariantMap &detai
         return i18nd("kcm_sparky_tokens", "Nothing was downloaded: this computer could not reach the address (%1). Check the connection and try again.", d("reason"));
     if (code == QLatin1String("address-moved"))
         return i18nd("kcm_sparky_tokens", "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address.", d("status"));
+    if (code == QLatin1String("certificate-refused"))
+        return i18nd("kcm_sparky_tokens", "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted.", d("reason"));
     if (code == QLatin1String("server-refused"))
         return i18nd("kcm_sparky_tokens", "Nothing was installed: the server refused the download (answer %1). Try again later.", d("status"));
     if (code == QLatin1String("download-failed") || code == QLatin1String("download-incomplete"))

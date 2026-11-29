@@ -190,6 +190,9 @@ msgstr "何もダウンロードされませんでした: このコンピュー�
 msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
 msgstr "何もインストールされませんでした: ファイルはエディションが知っているアドレスにもうありません (応答 %1)。メーカーまたは販売元が移動しました。エディションのトークンソフトウェア一覧に新しいアドレスが必要です。"
 
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "何もダウンロードされませんでした: サーバーの証明書を検証できなかったため (%1)、接続を信頼しませんでした。"
+
 msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
 msgstr "何もインストールされませんでした: サーバーがダウンロードを拒否しました (応答 %1)。後でもう一度お試しください。"
 

@@ -190,6 +190,9 @@ msgstr "未下载任何内容：这台电脑无法访问该地址（%1）。请�
 msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
 msgstr "未安装任何内容：文件已不在本版本知道的地址（响应 %1）。厂商或其分销商已移动它；本版本的令牌软件列表需要新地址。"
 
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "未下载任何内容：无法验证服务器的证书（%1），因此未信任该连接。"
+
 msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
 msgstr "未安装任何内容：服务器拒绝了下载（响应 %1）。请稍后重试。"
 

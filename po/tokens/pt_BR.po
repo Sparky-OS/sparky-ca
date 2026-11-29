@@ -190,6 +190,9 @@ msgstr "Nada foi baixado: este computador não alcançou o endereço (%1). Verif
 msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
 msgstr "Nada foi instalado: o arquivo não está mais no endereço que a edição conhece (resposta %1). O fabricante ou o distribuidor o moveu; a lista de programas de token da edição precisa do novo endereço."
 
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "Nada foi baixado: o certificado do servidor não pôde ser verificado (%1), por isso a conexão não foi considerada confiável."
+
 msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
 msgstr "Nada foi instalado: o servidor recusou o download (resposta %1). Tente mais tarde."
 

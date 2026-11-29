@@ -190,6 +190,9 @@ msgstr "Rien n’a été téléchargé : cet ordinateur n’a pas pu joindre l�
 msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
 msgstr "Rien n’a été installé : le fichier n’est plus à l’adresse que l’édition connaît (réponse %1). Le fabricant ou son distributeur l’a déplacé ; la liste des logiciels de jetons de l’édition a besoin de sa nouvelle adresse."
 
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "Rien n’a été téléchargé : le certificat du serveur n’a pas pu être vérifié (%1), la connexion n’a donc pas été jugée fiable."
+
 msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
 msgstr "Rien n’a été installé : le serveur a refusé le téléchargement (réponse %1). Réessayez plus tard."
 

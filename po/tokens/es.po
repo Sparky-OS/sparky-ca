@@ -190,6 +190,9 @@ msgstr "No se descargó nada: este equipo no pudo llegar a la dirección (%1). C
 msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
 msgstr "No se instaló nada: el archivo ya no está en la dirección que conoce la edición (respuesta %1). El fabricante o su distribuidor lo movió; la lista de programas de tokens de la edición necesita su nueva dirección."
 
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "No se descargó nada: no se pudo verificar el certificado del servidor (%1), así que no se confió en la conexión."
+
 msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
 msgstr "No se instaló nada: el servidor rechazó la descarga (respuesta %1). Inténtelo más tarde."
 

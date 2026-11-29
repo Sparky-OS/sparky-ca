@@ -190,6 +190,9 @@ msgstr "沒有下載任何內容：這台電腦無法連到該位址（%1）。�
 msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
 msgstr "沒有安裝任何內容：檔案已不在本版本知道的位址（回應 %1）。廠商或其經銷商已移動它；本版本的權杖軟體清單需要新位址。"
 
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "沒有下載任何內容：無法驗證伺服器的憑證（%1），因此未信任該連線。"
+
 msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
 msgstr "沒有安裝任何內容：伺服器拒絕了下載（回應 %1）。請稍後再試。"
 

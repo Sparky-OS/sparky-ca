@@ -190,6 +190,9 @@ msgstr ""
 msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
 msgstr ""
 
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr ""
+
 msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
 msgstr ""
 

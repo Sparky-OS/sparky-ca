@@ -190,6 +190,9 @@ msgstr "Nic nie pobrano: ten komputer nie połączył się z adresem (%1). Spraw
 msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
 msgstr "Nic nie zainstalowano: pliku nie ma już pod adresem znanym edycji (odpowiedź %1). Producent lub dystrybutor go przeniósł; lista oprogramowania tokenów edycji potrzebuje nowego adresu."
 
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "Nic nie pobrano: nie udało się zweryfikować certyfikatu serwera (%1), więc połączeniu nie zaufano."
+
 msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
 msgstr "Nic nie zainstalowano: serwer odmówił pobrania (odpowiedź %1). Spróbuj później."
 

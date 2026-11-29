@@ -122,7 +122,7 @@ def describe(e):
         "released": e.get("released", ""), "publisher": e["publisher"], "publisher_role": e.get("publisher_role", ""),
         "maker_channel": e.get("maker_channel", ""), "url": e["url"], "size": e["size"], "package": e["package"],
         "installed_version": version, "state": state, "module": module, "module_present": bool(module) and os.path.exists(module),
-        "manager": manager if manager and os.path.exists(manager) else "", "licence": e.get("licence", ""), "terms": e.get("terms", ""), "terms_code": e.get("terms_code", ""),
+        "manager": manager if manager and os.path.exists(manager) else "", "licence": e.get("licence", ""), "terms": e.get("terms", ""), "terms_code": e.get("terms_code", ""), "needs": e.get("needs", []),
         "elsewhere": e.get("elsewhere"), "notes": e.get("notes", []), "foreign": e.get("foreign", []), "cached": cached_state(e),
     }
 
@@ -184,6 +184,8 @@ def fetch_file(url, target, expected_size):
     except urllib.error.HTTPError as error:
         raise Failure("address-moved" if error.code in (301, 302, 303, 307, 308, 404, 410) else "server-refused", status=error.code, url=url)
     except urllib.error.URLError as error:
+        if isinstance(error.reason, ssl.SSLCertVerificationError):
+            raise Failure("certificate-refused", reason=str(error.reason), url=url)
         raise Failure("no-connection", reason=str(error.reason))
     except (TimeoutError, ConnectionError, ssl.SSLError) as error:
         raise Failure("download-failed", reason=str(error))
@@ -316,6 +318,12 @@ def cmd_install(entries, ident, accepted, foreign_ok):
             code, log = apt(["update"])
             if code != 0:
                 raise Failure("apt-failed", log=log)
+    needs = [n for n in e.get("needs", []) if re.fullmatch(r"[a-z0-9][a-z0-9.+-]+", n)]
+    if needs:
+        # what the maker's package uses without declaring it, installed first so its own scripts find it
+        code, log = apt(["install", "--no-install-recommends"] + needs)
+        if code != 0:
+            raise Failure("apt-failed", log=log)
     code, log = apt(["install", "--no-install-recommends", package])
     if code != 0:
         raise Failure("apt-failed", log=log)
