@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: sparky-ca 2.0.7\n"
+"Project-Id-Version: sparky-ca 2.0.8\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,17 +43,8 @@ msgstr "このページで選んだライブラリ %1 がこのコンピュー�
 msgid "The token %1 needs %2 by %3, which is not installed on this computer."
 msgstr "トークン %1 には %2 (%3) が必要ですが、このコンピューターにはインストールされていません。"
 
-msgid "%1 offers it for Linux (%2, %3 MB, for %4): %5"
-msgstr "%1 が Linux 用に提供しています (%2、%3 MB、%4 用): %5"
-
-msgid "Its licence does not allow passing it on, so the edition cannot ship it or download it for you."
-msgstr "ライセンスで再配布が認められていないため、このエディションは同梱することも、代わりにダウンロードすることもできません。"
-
-msgid "The edition does not ship or download makers' closed libraries."
-msgstr "このエディションはメーカーのクローズドなライブラリを同梱もダウンロードもしません。"
-
-msgid "Once it is installed, the token is used by itself."
-msgstr "インストールすると、トークンは自動的に使われます。"
+msgid "Its maker's software is installed from the Token software tab, in its current version; once it is installed, the token is used by itself."
+msgstr "メーカーのソフトウェアは「トークンのソフトウェア」タブから最新版をインストールします。インストール後はトークンが自動で使われます。"
 
 msgid "Slot %1, %2: no token"
 msgstr "スロット %1、%2: トークンなし"
@@ -66,6 +57,15 @@ msgstr "スロット %1、%2: このライブラリはトークンを認識で�
 
 msgid "Slot %1, %2: %3"
 msgstr "スロット %1、%2: %3"
+
+msgid "This computer"
+msgstr "このコンピューター"
+
+msgid "Token software"
+msgstr "トークンのソフトウェア"
+
+msgid "Install its software…"
+msgstr "ソフトウェアをインストール…"
 
 msgid "Readers and tokens"
 msgstr "リーダーとトークン"
@@ -177,4 +177,169 @@ msgstr "変更されませんでした: 認証が取り消されたか、拒否�
 
 msgid "The change was not made: %1"
 msgstr "変更されませんでした: %1"
+
+msgid "Sparky CA's token software helper is missing: %1"
+msgstr "Sparky CA のトークンソフトウェア補助プログラムがありません: %1"
+
+msgid "Nothing was changed: authentication was cancelled or refused."
+msgstr "何も変更されませんでした: 認証がキャンセルまたは拒否されました。"
+
+msgid "Nothing was downloaded: this computer could not reach the address (%1). Check the connection and try again."
+msgstr "何もダウンロードされませんでした: このコンピューターはアドレスに接続できませんでした (%1)。接続を確認してもう一度お試しください。"
+
+msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
+msgstr "何もインストールされませんでした: ファイルはエディションが知っているアドレスにもうありません (応答 %1)。メーカーまたは販売元が移動しました。エディションのトークンソフトウェア一覧に新しいアドレスが必要です。"
+
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "何もダウンロードされませんでした: サーバーの証明書を検証できなかったため (%1)、接続を信頼しませんでした。"
+
+msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
+msgstr "何もインストールされませんでした: サーバーがダウンロードを拒否しました (応答 %1)。後でもう一度お試しください。"
+
+msgid "Nothing was installed: the download was interrupted. Try again."
+msgstr "何もインストールされませんでした: ダウンロードが中断されました。もう一度お試しください。"
+
+msgid "Nothing was installed: the file at the address is not the one the edition checked (its size changed). It may be a newer release; the edition's list of token software needs to be reviewed for it."
+msgstr "何もインストールされませんでした: アドレスにあるファイルはエディションが確認したものではありません (サイズが変わりました)。新しいリリースかもしれません。エディションのトークンソフトウェア一覧の見直しが必要です。"
+
+msgid "Nothing was installed: the downloaded file does not match the one the edition checked (its SHA-256 differs), so it was deleted."
+msgstr "何もインストールされませんでした: ダウンロードしたファイルがエディションの確認したものと一致しない (SHA-256 が異なる) ため、削除しました。"
+
+msgid "Nothing was installed: the maker's signature on the package does not verify, so it was deleted."
+msgstr "何もインストールされませんでした: パッケージのメーカー署名が検証できないため、削除しました。"
+
+msgid "The package has to be downloaded and checked again before it is installed."
+msgstr "インストールする前に、パッケージをもう一度ダウンロードして確認する必要があります。"
+
+msgid "Nothing was installed: the maker's licence was not accepted."
+msgstr "何もインストールされませんでした: メーカーのライセンスが承諾されませんでした。"
+
+msgid "Nothing was installed: this package needs 32-bit (i386) packages, which this computer does not take yet."
+msgstr "何もインストールされませんでした: このパッケージには 32 ビット (i386) パッケージが必要ですが、このコンピューターはまだ受け付けていません。"
+
+msgid "The package manager could not install or remove the package: %1"
+msgstr "パッケージマネージャーがパッケージをインストールまたは削除できませんでした: %1"
+
+msgid "The package was installed, but its library %1 is not where the maker puts it."
+msgstr "パッケージはインストールされましたが、ライブラリ %1 がメーカーの配置場所にありません。"
+
+msgid "That software is not installed."
+msgstr "そのソフトウェアはインストールされていません。"
+
+msgid "The token software helper failed: %1"
+msgstr "トークンソフトウェア補助プログラムが失敗しました: %1"
+
+msgid "Installed. The token is used by itself from now on."
+msgstr "インストールしました。今後トークンは自動で使われます。"
+
+msgid "Removed."
+msgstr "削除しました。"
+
+msgid "%1 MB"
+msgstr "%1 MB"
+
+msgid "Installed: %1, the maker's current version."
+msgstr "インストール済み: %1 (メーカーの最新版)。"
+
+msgid "Installed: %1. The maker's current version is %2."
+msgstr "インストール済み: %1。メーカーの最新版は %2 です。"
+
+msgid "Not installed."
+msgstr "未インストール。"
+
+msgid "from %1, its maker"
+msgstr "メーカーの %1 から"
+
+msgid "from %1, the certificate authority that keeps the maker's last package"
+msgstr "メーカーの最後のパッケージを保管している認証局 %1 から"
+
+msgid "from %1, a distributor of %2"
+msgstr "%2 の販売元 %1 から"
+
+msgid "%1 %2 by %3 (%4), %5, a download of %6."
+msgstr "%3 の %1 %2 (%4)、%5、ダウンロード %6。"
+
+msgid "Its maker's package needs 32-bit (i386) libraries: installing it adds the i386 architecture to this computer and the packages apt names for it. Dexon's newest release, 2.0.8, has only a 32-bit library, which 64-bit programs cannot load."
+msgstr "メーカーのパッケージには 32 ビット (i386) ライブラリが必要です。インストールすると、このコンピューターに i386 アーキテクチャと apt が示すパッケージが追加されます。Dexon の最新リリース 2.0.8 には 32 ビットのライブラリしかなく、64 ビットのプログラムは読み込めません。"
+
+msgid "Its maker's installer runs a smart card service of its own (pcscd_wd) beside the system's, and leaves two of its folders writable by every user."
+msgstr "メーカーのインストーラーはシステムのものとは別に独自のスマートカードサービス (pcscd_wd) を動かし、2 つのフォルダーを全ユーザーが書き込める状態にします。"
+
+msgid "This package dates from 2015; whether it still opens the token on this system is known only with the token."
+msgstr "このパッケージは 2015 年のものです。このシステムでまだトークンを開けるかは、トークンがあって初めてわかります。"
+
+msgid "Its licence is personal and cannot be passed on, and its copies may not be placed on a public server."
+msgstr "ライセンスは個人用で譲渡できず、コピーを公開サーバーに置くことはできません。"
+
+msgid "Its licence does not let it be passed to third parties without the maker's written consent."
+msgstr "ライセンスでは、メーカーの書面による同意なしに第三者へ渡すことはできません。"
+
+msgid "No licence text comes with the maker's package."
+msgstr "メーカーのパッケージにはライセンス文がありません。"
+
+msgid "%1 hosts an older copy (%2, %3); the edition installs the maker's current one."
+msgstr "%1 には古いコピー (%2、%3) があります。エディションはメーカーの最新版をインストールします。"
+
+msgid "Each token's own software, from its maker. Nothing is downloaded until you choose Install; the file is checked against the copy the edition reviewed before anything is installed, and the maker's licence is shown first."
+msgstr "各トークン専用のソフトウェアを、メーカーから入手します。「インストール」を選ぶまで何もダウンロードしません。インストール前にファイルをエディションが確認したコピーと照合し、メーカーのライセンスを先に表示します。"
+
+msgid "This connection is metered: each download below counts against it, with the size shown on its button."
+msgstr "この接続は従量制です: 以下の各ダウンロードはこの接続で計上され、サイズはボタンに表示されます。"
+
+msgid "%1 (ICP-Brasil)"
+msgstr "%1 (ICP-Brasil)"
+
+msgid "Served by %1, which is installed: nothing else to install."
+msgstr "%1 が対応しています (インストール済み): 他にインストールするものはありません。"
+
+msgid "Served by %1 (package %2), which is not installed."
+msgstr "%1 (パッケージ %2) が対応していますが、インストールされていません。"
+
+msgid "%1 can serve this token too, without the maker's software."
+msgstr "%1 もメーカーのソフトウェアなしでこのトークンに対応できます。"
+
+msgid "Installing accepts %1's licence for it, shown before it is installed. %2"
+msgstr "インストールすると %1 のライセンスに同意したことになります (インストール前に表示します)。%2"
+
+msgid "Install (%1)"
+msgstr "インストール (%1)"
+
+msgid "Update to %1 (%2)"
+msgstr "%1 に更新 (%2)"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Open the maker's token manager"
+msgstr "メーカーのトークン管理ツールを開く"
+
+msgid "PJeOffice Pro settings"
+msgstr "PJeOffice Pro の設定"
+
+msgid "Install %1"
+msgstr "%1 をインストール"
+
+msgid "%1 will be downloaded from %2 (%3)."
+msgstr "%1 を %2 からダウンロードします (%3)。"
+
+msgid "This connection is metered."
+msgstr "この接続は従量制です。"
+
+msgid "%1's licence"
+msgstr "%1 のライセンス"
+
+msgid "The maker's package carries no licence text."
+msgstr "メーカーのパッケージにはライセンス文がありません。"
+
+msgid "Accept and install"
+msgstr "承諾してインストール"
+
+msgid "Do not install"
+msgstr "インストールしない"
+
+msgid "Remove %1"
+msgstr "%1 を削除"
+
+msgid "The token stops working on this computer until its software is installed again."
+msgstr "ソフトウェアを再インストールするまで、このコンピューターではトークンが使えなくなります。"
 

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: sparky-ca 2.0.7\n"
+"Project-Id-Version: sparky-ca 2.0.8\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,17 +43,8 @@ msgstr "在本頁選擇的程式庫 %1 已不在這部電腦上，因此不會�
 msgid "The token %1 needs %2 by %3, which is not installed on this computer."
 msgstr "權杖 %1 需要 %2（%3），但這部電腦沒有安裝。"
 
-msgid "%1 offers it for Linux (%2, %3 MB, for %4): %5"
-msgstr "%1 提供 Linux 版本（%2，%3 MB，適用於 %4）：%5"
-
-msgid "Its licence does not allow passing it on, so the edition cannot ship it or download it for you."
-msgstr "它的授權不允許轉讓，因此本發行版無法隨附它，也無法替您下載。"
-
-msgid "The edition does not ship or download makers' closed libraries."
-msgstr "本發行版不隨附也不下載廠商的封閉程式庫。"
-
-msgid "Once it is installed, the token is used by itself."
-msgstr "安裝後，此權杖會自動使用。"
+msgid "Its maker's software is installed from the Token software tab, in its current version; once it is installed, the token is used by itself."
+msgstr "廠商的軟體在「權杖軟體」分頁以目前版本安裝；安裝後權杖會自動使用。"
 
 msgid "Slot %1, %2: no token"
 msgstr "插槽 %1，%2：沒有權杖"
@@ -66,6 +57,15 @@ msgstr "插槽 %1，%2：此程式庫無法辨識該權杖"
 
 msgid "Slot %1, %2: %3"
 msgstr "插槽 %1，%2：%3"
+
+msgid "This computer"
+msgstr "這台電腦"
+
+msgid "Token software"
+msgstr "權杖軟體"
+
+msgid "Install its software…"
+msgstr "安裝其軟體…"
 
 msgid "Readers and tokens"
 msgstr "讀卡機與權杖"
@@ -177,4 +177,169 @@ msgstr "沒有變更：驗證已取消或遭拒。"
 
 msgid "The change was not made: %1"
 msgstr "沒有變更：%1"
+
+msgid "Sparky CA's token software helper is missing: %1"
+msgstr "缺少 Sparky CA 的權杖軟體助手：%1"
+
+msgid "Nothing was changed: authentication was cancelled or refused."
+msgstr "沒有任何變更：驗證已取消或遭拒。"
+
+msgid "Nothing was downloaded: this computer could not reach the address (%1). Check the connection and try again."
+msgstr "沒有下載任何內容：這台電腦無法連到該位址（%1）。請檢查連線後再試一次。"
+
+msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
+msgstr "沒有安裝任何內容：檔案已不在本版本知道的位址（回應 %1）。廠商或其經銷商已移動它；本版本的權杖軟體清單需要新位址。"
+
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "沒有下載任何內容：無法驗證伺服器的憑證（%1），因此未信任該連線。"
+
+msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
+msgstr "沒有安裝任何內容：伺服器拒絕了下載（回應 %1）。請稍後再試。"
+
+msgid "Nothing was installed: the download was interrupted. Try again."
+msgstr "沒有安裝任何內容：下載被中斷。請再試一次。"
+
+msgid "Nothing was installed: the file at the address is not the one the edition checked (its size changed). It may be a newer release; the edition's list of token software needs to be reviewed for it."
+msgstr "沒有安裝任何內容：該位址上的檔案不是本版本核對過的檔案（大小已變更）。可能是新版本；本版本的權杖軟體清單需要為它重新審核。"
+
+msgid "Nothing was installed: the downloaded file does not match the one the edition checked (its SHA-256 differs), so it was deleted."
+msgstr "沒有安裝任何內容：下載的檔案與本版本核對的不符（SHA-256 不同），已將其刪除。"
+
+msgid "Nothing was installed: the maker's signature on the package does not verify, so it was deleted."
+msgstr "沒有安裝任何內容：套件上的廠商簽章無法驗證，已將其刪除。"
+
+msgid "The package has to be downloaded and checked again before it is installed."
+msgstr "安裝前需要重新下載並核對套件。"
+
+msgid "Nothing was installed: the maker's licence was not accepted."
+msgstr "沒有安裝任何內容：未接受廠商的授權條款。"
+
+msgid "Nothing was installed: this package needs 32-bit (i386) packages, which this computer does not take yet."
+msgstr "沒有安裝任何內容：此套件需要 32 位元（i386）套件，而這台電腦尚未接受。"
+
+msgid "The package manager could not install or remove the package: %1"
+msgstr "套件管理員無法安裝或移除該套件：%1"
+
+msgid "The package was installed, but its library %1 is not where the maker puts it."
+msgstr "套件已安裝，但其程式庫 %1 不在廠商放置的位置。"
+
+msgid "That software is not installed."
+msgstr "該軟體未安裝。"
+
+msgid "The token software helper failed: %1"
+msgstr "權杖軟體助手失敗：%1"
+
+msgid "Installed. The token is used by itself from now on."
+msgstr "已安裝。今後權杖會自動使用。"
+
+msgid "Removed."
+msgstr "已移除。"
+
+msgid "%1 MB"
+msgstr "%1 MB"
+
+msgid "Installed: %1, the maker's current version."
+msgstr "已安裝：%1，廠商的目前版本。"
+
+msgid "Installed: %1. The maker's current version is %2."
+msgstr "已安裝：%1。廠商的目前版本是 %2。"
+
+msgid "Not installed."
+msgstr "未安裝。"
+
+msgid "from %1, its maker"
+msgstr "來自其廠商 %1"
+
+msgid "from %1, the certificate authority that keeps the maker's last package"
+msgstr "來自保存廠商最後一個套件的憑證機構 %1"
+
+msgid "from %1, a distributor of %2"
+msgstr "來自 %2 的經銷商 %1"
+
+msgid "%1 %2 by %3 (%4), %5, a download of %6."
+msgstr "%3 的 %1 %2（%4），%5，下載大小 %6。"
+
+msgid "Its maker's package needs 32-bit (i386) libraries: installing it adds the i386 architecture to this computer and the packages apt names for it. Dexon's newest release, 2.0.8, has only a 32-bit library, which 64-bit programs cannot load."
+msgstr "廠商的套件需要 32 位元（i386）程式庫：安裝它會為這台電腦加入 i386 架構以及 apt 為其列出的套件。Dexon 的最新版本 2.0.8 只有 32 位元程式庫，64 位元程式無法載入。"
+
+msgid "Its maker's installer runs a smart card service of its own (pcscd_wd) beside the system's, and leaves two of its folders writable by every user."
+msgstr "廠商的安裝程式會在系統的服務之外執行自己的智慧卡服務（pcscd_wd），並讓它的兩個資料夾對所有使用者可寫入。"
+
+msgid "This package dates from 2015; whether it still opens the token on this system is known only with the token."
+msgstr "此套件發布於 2015 年；它在此系統上能否開啟權杖，只有用權杖才能知道。"
+
+msgid "Its licence is personal and cannot be passed on, and its copies may not be placed on a public server."
+msgstr "其授權為個人授權，不可轉讓，副本不得放在公開伺服器上。"
+
+msgid "Its licence does not let it be passed to third parties without the maker's written consent."
+msgstr "其授權不允許未經廠商書面同意轉交給第三方。"
+
+msgid "No licence text comes with the maker's package."
+msgstr "廠商的套件沒有附帶授權文字。"
+
+msgid "%1 hosts an older copy (%2, %3); the edition installs the maker's current one."
+msgstr "%1 提供較舊的副本（%2，%3）；本版本安裝廠商的目前版本。"
+
+msgid "Each token's own software, from its maker. Nothing is downloaded until you choose Install; the file is checked against the copy the edition reviewed before anything is installed, and the maker's licence is shown first."
+msgstr "每個權杖自己的軟體，來自其廠商。在你選擇「安裝」之前不會下載任何內容；安裝前會將檔案與本版本審核過的副本核對，並先顯示廠商的授權。"
+
+msgid "This connection is metered: each download below counts against it, with the size shown on its button."
+msgstr "此連線為計量連線：下面每次下載都會計入，大小顯示在按鈕上。"
+
+msgid "%1 (ICP-Brasil)"
+msgstr "%1（ICP-Brasil）"
+
+msgid "Served by %1, which is installed: nothing else to install."
+msgstr "由已安裝的 %1 支援：不需要再安裝其他內容。"
+
+msgid "Served by %1 (package %2), which is not installed."
+msgstr "由 %1（套件 %2）支援，但它未安裝。"
+
+msgid "%1 can serve this token too, without the maker's software."
+msgstr "%1 也能在沒有廠商軟體的情況下支援此權杖。"
+
+msgid "Installing accepts %1's licence for it, shown before it is installed. %2"
+msgstr "安裝即表示接受 %1 對它的授權，授權會在安裝前顯示。%2"
+
+msgid "Install (%1)"
+msgstr "安裝（%1）"
+
+msgid "Update to %1 (%2)"
+msgstr "更新到 %1（%2）"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Open the maker's token manager"
+msgstr "開啟廠商的權杖管理員"
+
+msgid "PJeOffice Pro settings"
+msgstr "PJeOffice Pro 設定"
+
+msgid "Install %1"
+msgstr "安裝 %1"
+
+msgid "%1 will be downloaded from %2 (%3)."
+msgstr "將從 %2 下載 %1（%3）。"
+
+msgid "This connection is metered."
+msgstr "此連線為計量連線。"
+
+msgid "%1's licence"
+msgstr "%1 的授權"
+
+msgid "The maker's package carries no licence text."
+msgstr "廠商的套件沒有附帶授權文字。"
+
+msgid "Accept and install"
+msgstr "接受並安裝"
+
+msgid "Do not install"
+msgstr "不安裝"
+
+msgid "Remove %1"
+msgstr "移除 %1"
+
+msgid "The token stops working on this computer until its software is installed again."
+msgstr "在重新安裝其軟體之前，權杖在這台電腦上將無法使用。"
 

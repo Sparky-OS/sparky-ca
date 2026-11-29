@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: sparky-ca 2.0.7\n"
+"Project-Id-Version: sparky-ca 2.0.8\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,17 +43,8 @@ msgstr "在本页选择的库 %1 已不在此计算机上，因此不会改用�
 msgid "The token %1 needs %2 by %3, which is not installed on this computer."
 msgstr "令牌 %1 需要 %2（%3），但此计算机上没有安装。"
 
-msgid "%1 offers it for Linux (%2, %3 MB, for %4): %5"
-msgstr "%1 提供 Linux 版本（%2，%3 MB，适用于 %4）：%5"
-
-msgid "Its licence does not allow passing it on, so the edition cannot ship it or download it for you."
-msgstr "它的许可证不允许转让，因此本发行版无法随附它，也无法替您下载。"
-
-msgid "The edition does not ship or download makers' closed libraries."
-msgstr "本发行版不随附也不下载厂商的闭源库。"
-
-msgid "Once it is installed, the token is used by itself."
-msgstr "安装后，该令牌会自动使用。"
+msgid "Its maker's software is installed from the Token software tab, in its current version; once it is installed, the token is used by itself."
+msgstr "厂商的软件在“令牌软件”选项卡中以当前版本安装；安装后令牌会自动使用。"
 
 msgid "Slot %1, %2: no token"
 msgstr "插槽 %1，%2：没有令牌"
@@ -66,6 +57,15 @@ msgstr "插槽 %1，%2：此库无法识别该令牌"
 
 msgid "Slot %1, %2: %3"
 msgstr "插槽 %1，%2：%3"
+
+msgid "This computer"
+msgstr "这台电脑"
+
+msgid "Token software"
+msgstr "令牌软件"
+
+msgid "Install its software…"
+msgstr "安装其软件…"
 
 msgid "Readers and tokens"
 msgstr "读卡器和令牌"
@@ -177,4 +177,169 @@ msgstr "未做更改：身份验证被取消或拒绝。"
 
 msgid "The change was not made: %1"
 msgstr "未做更改：%1"
+
+msgid "Sparky CA's token software helper is missing: %1"
+msgstr "缺少 Sparky CA 的令牌软件助手：%1"
+
+msgid "Nothing was changed: authentication was cancelled or refused."
+msgstr "未做任何更改：身份验证已取消或被拒绝。"
+
+msgid "Nothing was downloaded: this computer could not reach the address (%1). Check the connection and try again."
+msgstr "未下载任何内容：这台电脑无法访问该地址（%1）。请检查连接后重试。"
+
+msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
+msgstr "未安装任何内容：文件已不在本版本知道的地址（响应 %1）。厂商或其分销商已移动它；本版本的令牌软件列表需要新地址。"
+
+msgid "Nothing was downloaded: the server's certificate could not be verified (%1), so the connection was not trusted."
+msgstr "未下载任何内容：无法验证服务器的证书（%1），因此未信任该连接。"
+
+msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
+msgstr "未安装任何内容：服务器拒绝了下载（响应 %1）。请稍后重试。"
+
+msgid "Nothing was installed: the download was interrupted. Try again."
+msgstr "未安装任何内容：下载被中断。请重试。"
+
+msgid "Nothing was installed: the file at the address is not the one the edition checked (its size changed). It may be a newer release; the edition's list of token software needs to be reviewed for it."
+msgstr "未安装任何内容：该地址上的文件不是本版本核对过的文件（大小已变）。可能是新版本；本版本的令牌软件列表需要为其重新审核。"
+
+msgid "Nothing was installed: the downloaded file does not match the one the edition checked (its SHA-256 differs), so it was deleted."
+msgstr "未安装任何内容：下载的文件与本版本核对的不一致（SHA-256 不同），已将其删除。"
+
+msgid "Nothing was installed: the maker's signature on the package does not verify, so it was deleted."
+msgstr "未安装任何内容：软件包上的厂商签名无法验证，已将其删除。"
+
+msgid "The package has to be downloaded and checked again before it is installed."
+msgstr "安装前需要重新下载并核对软件包。"
+
+msgid "Nothing was installed: the maker's licence was not accepted."
+msgstr "未安装任何内容：未接受厂商的许可协议。"
+
+msgid "Nothing was installed: this package needs 32-bit (i386) packages, which this computer does not take yet."
+msgstr "未安装任何内容：此软件包需要 32 位（i386）软件包，而这台电脑尚不接受。"
+
+msgid "The package manager could not install or remove the package: %1"
+msgstr "软件包管理器无法安装或移除该软件包：%1"
+
+msgid "The package was installed, but its library %1 is not where the maker puts it."
+msgstr "软件包已安装，但其库 %1 不在厂商放置的位置。"
+
+msgid "That software is not installed."
+msgstr "该软件未安装。"
+
+msgid "The token software helper failed: %1"
+msgstr "令牌软件助手失败：%1"
+
+msgid "Installed. The token is used by itself from now on."
+msgstr "已安装。今后令牌会自动使用。"
+
+msgid "Removed."
+msgstr "已移除。"
+
+msgid "%1 MB"
+msgstr "%1 MB"
+
+msgid "Installed: %1, the maker's current version."
+msgstr "已安装：%1，厂商的当前版本。"
+
+msgid "Installed: %1. The maker's current version is %2."
+msgstr "已安装：%1。厂商的当前版本是 %2。"
+
+msgid "Not installed."
+msgstr "未安装。"
+
+msgid "from %1, its maker"
+msgstr "来自其厂商 %1"
+
+msgid "from %1, the certificate authority that keeps the maker's last package"
+msgstr "来自保存厂商最后一个软件包的证书颁发机构 %1"
+
+msgid "from %1, a distributor of %2"
+msgstr "来自 %2 的分销商 %1"
+
+msgid "%1 %2 by %3 (%4), %5, a download of %6."
+msgstr "%3 的 %1 %2（%4），%5，下载大小 %6。"
+
+msgid "Its maker's package needs 32-bit (i386) libraries: installing it adds the i386 architecture to this computer and the packages apt names for it. Dexon's newest release, 2.0.8, has only a 32-bit library, which 64-bit programs cannot load."
+msgstr "厂商的软件包需要 32 位（i386）库：安装它会为这台电脑添加 i386 架构以及 apt 为其列出的软件包。Dexon 的最新版本 2.0.8 只有 32 位库，64 位程序无法加载。"
+
+msgid "Its maker's installer runs a smart card service of its own (pcscd_wd) beside the system's, and leaves two of its folders writable by every user."
+msgstr "厂商的安装程序会在系统的服务之外运行自己的智能卡服务（pcscd_wd），并让它的两个文件夹对所有用户可写。"
+
+msgid "This package dates from 2015; whether it still opens the token on this system is known only with the token."
+msgstr "此软件包发布于 2015 年；它在此系统上能否打开令牌，只有用令牌才能知道。"
+
+msgid "Its licence is personal and cannot be passed on, and its copies may not be placed on a public server."
+msgstr "其许可为个人许可，不可转让，副本不得放在公共服务器上。"
+
+msgid "Its licence does not let it be passed to third parties without the maker's written consent."
+msgstr "其许可不允许未经厂商书面同意转交给第三方。"
+
+msgid "No licence text comes with the maker's package."
+msgstr "厂商的软件包没有附带许可文本。"
+
+msgid "%1 hosts an older copy (%2, %3); the edition installs the maker's current one."
+msgstr "%1 提供一个较旧的副本（%2，%3）；本版本安装厂商的当前版本。"
+
+msgid "Each token's own software, from its maker. Nothing is downloaded until you choose Install; the file is checked against the copy the edition reviewed before anything is installed, and the maker's licence is shown first."
+msgstr "每个令牌自己的软件，来自其厂商。在你选择“安装”之前不会下载任何内容；安装前会将文件与本版本审核过的副本核对，并先显示厂商的许可。"
+
+msgid "This connection is metered: each download below counts against it, with the size shown on its button."
+msgstr "此连接为按流量计费：下面每次下载都会计入，大小显示在按钮上。"
+
+msgid "%1 (ICP-Brasil)"
+msgstr "%1（ICP-Brasil）"
+
+msgid "Served by %1, which is installed: nothing else to install."
+msgstr "由已安装的 %1 支持：无需再安装其他内容。"
+
+msgid "Served by %1 (package %2), which is not installed."
+msgstr "由 %1（软件包 %2）支持，但它未安装。"
+
+msgid "%1 can serve this token too, without the maker's software."
+msgstr "%1 也能在没有厂商软件的情况下支持此令牌。"
+
+msgid "Installing accepts %1's licence for it, shown before it is installed. %2"
+msgstr "安装即表示接受 %1 对它的许可，许可会在安装前显示。%2"
+
+msgid "Install (%1)"
+msgstr "安装（%1）"
+
+msgid "Update to %1 (%2)"
+msgstr "更新到 %1（%2）"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Open the maker's token manager"
+msgstr "打开厂商的令牌管理器"
+
+msgid "PJeOffice Pro settings"
+msgstr "PJeOffice Pro 设置"
+
+msgid "Install %1"
+msgstr "安装 %1"
+
+msgid "%1 will be downloaded from %2 (%3)."
+msgstr "将从 %2 下载 %1（%3）。"
+
+msgid "This connection is metered."
+msgstr "此连接为按流量计费。"
+
+msgid "%1's licence"
+msgstr "%1 的许可"
+
+msgid "The maker's package carries no licence text."
+msgstr "厂商的软件包没有附带许可文本。"
+
+msgid "Accept and install"
+msgstr "接受并安装"
+
+msgid "Do not install"
+msgstr "不安装"
+
+msgid "Remove %1"
+msgstr "移除 %1"
+
+msgid "The token stops working on this computer until its software is installed again."
+msgstr "在重新安装其软件之前，令牌在这台电脑上将无法使用。"
 

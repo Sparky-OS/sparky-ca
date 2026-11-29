@@ -1,0 +1,140 @@
+{
+  "format": 1,
+  "reviewed": "2026-11-29",
+  "how": "One entry per maker's Linux package for a token (row 498). Each is fetched from the address below only when the person installs it, after the size is said; the file's SHA-256 and, for an archive, the package's own SHA-256 inside it are the reviewed values below; the package is installed by apt as the maker ships it, then the hardware layer decides the token's library again. The library ids are sparky-stereo-hardware's (tokens.json). Each figure was read on the date above: the file fetched into an empty folder in a container, summed, listed with dpkg-deb, never run. A new release of a maker means a new entry here, reviewed the same way. \"needs\" are packages of the archive a maker's package uses without declaring them; they are installed by apt before it.",
+  "software": [
+    {
+      "id": "safenet-sac",
+      "library": "safenet-sac",
+      "product": "SafeNet Authentication Client",
+      "maker": "Thales",
+      "version": "10.9.4723",
+      "released": "2024-12",
+      "publisher": "DigiCert",
+      "publisher_role": "distributor",
+      "maker_channel": "Thales publishes it only to its customers, in its support portal (an account is needed); certificate authorities, its customers, publish it to their certificate holders. DigiCert's copy is the newest Linux build any of them publishes openly (10.9 GA, also at Sectigo).",
+      "url": "https://www.digicert.com/StaticFiles/Linux_SAC_10.9_GA.zip",
+      "size": 91474258,
+      "sha256": "46759cfe91d736af18a49d10e4749f264022db44e04ed4caf94e1ca77d6a013e",
+      "member": "SAC_10.9 GA/Installation/Standard/Ubuntu-2204/safenetauthenticationclient_10.9.4723_amd64.deb",
+      "member_size": 12224870,
+      "member_sha256": "85e93a543e3dda2123aa56c60fe94767e4e0a43aa255160355613efc5de3c043",
+      "signature": "SAC_10.9 GA/Installation/Standard/Ubuntu-2204/safenetauthenticationclient_10.9.4723_amd64.deb.asc",
+      "signature_key": "SAC_10.9 GA/Installation/Standard/Ubuntu-2204/GPG-KEY-SafenetAuthenticationClient.txt",
+      "package": "safenetauthenticationclient",
+      "module": "/usr/lib/libeTPkcs11.so",
+      "manager": "/usr/bin/SACTools",
+      "licence": "/usr/share/doc/safenetauthenticationclient/copyright",
+      "terms": "Thales's licence binds by downloading, installing or using; it is personal and not transferable, and its copies may not be placed on a public server (clause 3).",
+      "elsewhere": {
+        "by": "Serpro",
+        "version": "10.0.37",
+        "date": "2018-07-04",
+        "size": 10938919,
+        "url": "https://repositorio.serpro.gov.br/drivers/safenet/linux/SafenetAuthenticationClient-BR-10.3_Linux_Ubuntu-RedHat(32-64bits).zip"
+      },
+      "notes": [],
+      "terms_code": "personal-no-public-server",
+      "needs": []
+    },
+    {
+      "id": "safesign",
+      "library": "safesign",
+      "product": "SafeSign Identity Client",
+      "maker": "A.E.T. Europe",
+      "version": "4.7.0.0-AET.000",
+      "released": "2026-06-18",
+      "publisher": "G+D América do Sul",
+      "publisher_role": "distributor",
+      "maker_channel": "Giesecke+Devrient's Brazilian company publishes SafeSign IC Standard for Linux on its own SafeSign page (Ubuntu 26.04, 24.04 and 22.04, Red Hat 9 and 10).",
+      "url": "https://safesign.gdamericadosul.com.br/content/SafeSign%20IC%20Standard%20Linux%20ub2604%204.7.0.0-AET.000.zip",
+      "size": 5257360,
+      "sha256": "15c374b1dd4b113feab29756d73dd19b966b1aa2cdc6cd33da56a31dc0b51c8b",
+      "member": "SafeSign IC Standard Linux 4.7.0.0-AET.000 ub2604 x86_64.deb",
+      "member_size": 2128242,
+      "member_sha256": "0ccf9fcd4ce6c4a252f17f1a3294b9111b9cb0642882022c81cdf7f6ff827db0",
+      "package": "safesignidentityclient",
+      "module": "/usr/lib/libaetpkss.so.3",
+      "manager": "/usr/bin/tokenadmin",
+      "licence": "/usr/share/doc/safesignidentityclient/license.txt",
+      "terms": "A.E.T. Europe's licence for SafeSign does not let it be passed to third parties without its written consent.",
+      "elsewhere": {
+        "by": "Serpro",
+        "version": "3.0.97",
+        "date": "2015-12-10",
+        "size": 5645982,
+        "url": "https://repositorio.serpro.gov.br/drivers/safesign/Driver_Safesign_Linux_32bits_64bits.zip"
+      },
+      "notes": [],
+      "terms_code": "no-third-parties",
+      "needs": []
+    },
+    {
+      "id": "dxsafe",
+      "library": "dxsafe",
+      "product": "DXSafe Middleware",
+      "maker": "Dexon",
+      "version": "2.0.4",
+      "released": "2026-09-29",
+      "publisher": "Dexon",
+      "publisher_role": "maker",
+      "maker_channel": "Dexon publishes every DXSafe version in its own folder. Its newest, 2.0.8, has a Linux package with a 32-bit library only, which 64-bit programs cannot load; 2.0.4 is the newest with a 64-bit library.",
+      "url": "https://publicado.dexon.ind.br/DXSafe/Instaladores/DXSafe_2.x/2.0.4/DXSafeMiddleware_2.0.4_Linux_Ubuntu.22.04.deb",
+      "size": 15922024,
+      "sha256": "88a93c18ec5f37dbf1670755953ae93f7c8baab9533c205c35df925608747770",
+      "package": "dxsafe",
+      "module": "/etc/Dexon/DXSafe/libDXSafePKCS11.X64.so",
+      "manager": "",
+      "licence": "",
+      "terms": "No licence text is in Dexon's package.",
+      "elsewhere": {
+        "by": "Serpro",
+        "version": "2.0.4",
+        "date": "2025-11-19",
+        "size": 15922024,
+        "url": "https://repositorio.serpro.gov.br/drivers/dx-token/DXSafeMiddleware_2.0.4_Linux_Ubuntu.22.04.deb"
+      },
+      "foreign": [
+        "i386"
+      ],
+      "notes": [
+        "needs-i386"
+      ],
+      "terms_code": "no-licence-text",
+      "needs": []
+    },
+    {
+      "id": "watchdata-icp",
+      "library": "watchdata-icp",
+      "product": "WD Tokentool ICP",
+      "maker": "Watchdata",
+      "version": "1.1.2-9",
+      "released": "2015-12-09",
+      "publisher": "Serpro",
+      "publisher_role": "authority",
+      "maker_channel": "Watchdata publishes no download for these tokens now; the certificate authority that issued them keeps the maker's last Linux package.",
+      "url": "https://repositorio.serpro.gov.br/drivers/watchdata/Driver_Watchdata_Linux_32bits_64bits.zip",
+      "size": 1522331,
+      "sha256": "f328ef934c0923db4719e4c5ba705fe0b6f594165ed47a191e090d4c626d79e0",
+      "member": "Driver Watchdata - Linux - 32bits - 64bits/WD_Tokentool-ICP_1.1.2-9_all(2015).deb",
+      "member_size": 1521634,
+      "member_sha256": "ba14781b23c9116fdbc47398a03c06059f6876e12ef0078062bee00e4b3df5ec",
+      "package": "wdtokentool-icp",
+      "module": "/usr/lib/watchdata/ICP/lib/libwdpkcs_icp.so",
+      "manager": "/usr/lib/watchdata/ICP/tools/tool.sh",
+      "licence": "",
+      "terms": "No licence text is in Watchdata's package.",
+      "elsewhere": null,
+      "notes": [
+        "own-pcscd",
+        "old-package"
+      ],
+      "terms_code": "no-licence-text",
+      "needs": [
+        "bzip2",
+        "libnss3"
+      ],
+      "needs_why": "Its postinst unpacks its installer with tar's bzip2 filter and its tool registers the module in Firefox with libnss3; its control file names neither (Depends: gcc, make). Without bzip2 the postinst deletes the archive and exits 0 with no library installed (measured on round r1128a)."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Sparky CA</vendor>
+  <vendor_url>https://sparkylinux.org</vendor_url>
+  <action id="org.sparkylinux.sparkyca.token-software">
+    <description>Install or remove a token's software</description>
+    <description xml:lang="pl">Zainstaluj lub usuń oprogramowanie tokenu</description>
+    <description xml:lang="pt_BR">Instalar ou remover o programa de um token</description>
+    <description xml:lang="fr">Installer ou retirer le logiciel d’un jeton</description>
+    <description xml:lang="de">Die Software eines Tokens installieren oder entfernen</description>
+    <description xml:lang="es">Instalar o quitar el programa de un token</description>
+    <description xml:lang="ja">トークンのソフトウェアをインストールまたは削除</description>
+    <description xml:lang="ko">토큰 소프트웨어 설치 또는 제거</description>
+    <description xml:lang="zh_CN">安装或移除令牌的软件</description>
+    <description xml:lang="zh_TW">安裝或移除權杖的軟體</description>
+    <message>Authentication is required to download, install or remove a token maker's software</message>
+    <message xml:lang="pl">Aby pobrać, zainstalować lub usunąć oprogramowanie producenta tokenu, wymagane jest uwierzytelnienie</message>
+    <message xml:lang="pt_BR">É preciso autenticar-se para baixar, instalar ou remover o programa do fabricante de um token</message>
+    <message xml:lang="fr">Une authentification est nécessaire pour télécharger, installer ou retirer le logiciel du fabricant d’un jeton</message>
+    <message xml:lang="de">Zum Herunterladen, Installieren oder Entfernen der Software eines Token-Herstellers ist eine Authentifizierung nötig</message>
+    <message xml:lang="es">Se necesita autenticación para descargar, instalar o quitar el programa del fabricante de un token</message>
+    <message xml:lang="ja">トークンのメーカーのソフトウェアをダウンロード、インストール、削除するには認証が必要です</message>
+    <message xml:lang="ko">토큰 제조사의 소프트웨어를 내려받거나 설치하거나 제거하려면 인증이 필요합니다</message>
+    <message xml:lang="zh_CN">下载、安装或移除令牌厂商的软件需要身份验证</message>
+    <message xml:lang="zh_TW">下載、安裝或移除權杖廠商的軟體需要身分驗證</message>
+    <icon_name>security-medium</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/sparky-ca/token-software</annotate>
+  </action>
+</policyconfig>
