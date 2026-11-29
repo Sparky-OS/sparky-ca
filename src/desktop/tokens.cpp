@@ -74,7 +74,8 @@ void TokenSettings::refresh()
             setError(i18nd("kcm_sparky_tokens", "What is connected could not be read: %1", QString::fromUtf8(err).trimmed()));
             return;
         }
-        setError(QString());
+        setError(m_pendingError);
+        m_pendingError.clear();
         m_report = report;
         m_loaded = true;
         Q_EMIT reportChanged();
@@ -88,14 +89,16 @@ void TokenSettings::choose(const QString &value)
     run(m_pkexec, {m_helper, QStringLiteral("--set"), value}, [this](int code, const QByteArray &out, const QByteArray &err) {
         // pkexec: 126 the person dismissed the dialog or was not authorized, 127 not authorized
         if (code == 126 || code == 127) {
-            setError(i18nd("kcm_sparky_tokens", "The change was not made: authentication was cancelled or refused."));
+            m_pendingError = i18nd("kcm_sparky_tokens", "The change was not made: authentication was cancelled or refused.");
+            setError(m_pendingError);
             refresh();
             return;
         }
         const QVariantMap report = lastJson(out);
         if (code != 0 || report.isEmpty()) {
             const QString why = QString::fromUtf8(err).trimmed();
-            setError(i18nd("kcm_sparky_tokens", "The change was not made: %1", why.isEmpty() ? QString::number(code) : why));
+            m_pendingError = i18nd("kcm_sparky_tokens", "The change was not made: %1", why.isEmpty() ? QString::number(code) : why);
+            setError(m_pendingError);
             refresh();
             return;
         }

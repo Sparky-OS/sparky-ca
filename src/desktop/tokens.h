@@ -43,6 +43,7 @@ private:
     QVariantMap m_report;
     QVariantMap m_readBack;
     QString m_error;
+    QString m_pendingError; // said after the refresh that follows a refused change
     bool m_busy = false;
     bool m_loaded = false;
 };

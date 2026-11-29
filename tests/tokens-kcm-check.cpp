@@ -17,15 +17,32 @@
 #include <QTest>
 #include <QTextStream>
 
+static void collect(QQuickItem *item, const QString &name, QList<QQuickItem *> &found)
+{
+    for (auto child : item->childItems()) {
+        if (child->objectName() == name && child->isVisible())
+            found.append(child);
+        collect(child, name, found);
+    }
+}
+
+static QList<QQuickItem *> named(QQuickItem *item, const QString &name)
+{
+    QList<QQuickItem *> found;
+    collect(item, name, found);
+    return found;
+}
+
 static QJsonObject shown(QQuickItem *item, QObject *tokens)
 {
     QJsonArray missing;
-    for (auto child : item->findChildren<QQuickItem *>(QStringLiteral("missingLibrary")))
+    for (auto child : named(item, QStringLiteral("missingLibrary")))
         missing.append(child->property("text").toString());
     QJsonArray readBack;
-    for (auto child : item->findChildren<QQuickItem *>(QStringLiteral("readBackSlot")))
+    for (auto child : named(item, QStringLiteral("readBackSlot")))
         readBack.append(child->property("text").toString());
-    auto decision = item->findChild<QQuickItem *>(QStringLiteral("decision"));
+    const auto decisions = named(item, QStringLiteral("decision"));
+    auto decision = decisions.isEmpty() ? nullptr : decisions.first();
     auto error = item->findChild<QQuickItem *>(QStringLiteral("errorMessage"));
     return {{"decision", decision ? decision->property("text").toString() : QString()},
             {"missing", missing},

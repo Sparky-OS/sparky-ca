@@ -112,24 +112,31 @@ KCM.SimpleKCM {
                 wrapMode: Text.Wrap
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 30
             }
-            Repeater {
-                model: page.report.readers || []
-                delegate: QQC2.Label {
-                    required property var modelData
-                    Kirigami.FormData.label: i18nd("kcm_sparky_tokens", "Reader:")
-                    text: modelData.card ? i18nd("kcm_sparky_tokens", "%1, a card answering %2", modelData.name, modelData.atr)
-                                         : i18nd("kcm_sparky_tokens", "%1, no card", modelData.name)
-                    wrapMode: Text.Wrap
-                    Layout.maximumWidth: Kirigami.Units.gridUnit * 30
+            ColumnLayout {
+                Kirigami.FormData.label: i18nd("kcm_sparky_tokens", "Reader:")
+                visible: (page.report.readers || []).length > 0
+                Repeater {
+                    model: page.report.readers || []
+                    delegate: QQC2.Label {
+                        required property var modelData
+                        objectName: "reader"
+                        text: modelData.card ? i18nd("kcm_sparky_tokens", "%1, a card answering %2", modelData.name, modelData.atr)
+                                             : i18nd("kcm_sparky_tokens", "%1, no card", modelData.name)
+                        wrapMode: Text.Wrap
+                        Layout.maximumWidth: Kirigami.Units.gridUnit * 30
+                    }
                 }
             }
-            Repeater {
-                model: page.report.tokens || []
-                delegate: QQC2.Label {
-                    required property var modelData
-                    Kirigami.FormData.label: i18nd("kcm_sparky_tokens", "Token:")
-                    text: modelData.icp ? i18nd("kcm_sparky_tokens", "%1, used for ICP-Brasil certificates", modelData.name) : modelData.name
-                    font.bold: true
+            ColumnLayout {
+                Kirigami.FormData.label: i18nd("kcm_sparky_tokens", "Token:")
+                visible: (page.report.tokens || []).length > 0
+                Repeater {
+                    model: page.report.tokens || []
+                    delegate: QQC2.Label {
+                        required property var modelData
+                        text: modelData.icp ? i18nd("kcm_sparky_tokens", "%1, used for ICP-Brasil certificates", modelData.name) : modelData.name
+                        font.bold: true
+                    }
                 }
             }
 
@@ -241,23 +248,41 @@ KCM.SimpleKCM {
                 text: i18nd("kcm_sparky_tokens", "The slots could not be read: %1", page.readBack.error || "")
                 wrapMode: Text.Wrap
             }
-            Repeater {
-                model: (page.readBack && page.readBack.slots) || []
-                delegate: QQC2.Label {
-                    required property var modelData
-                    objectName: "readBackSlot"
-                    text: page.slotText(modelData)
-                    wrapMode: Text.Wrap
-                    Layout.maximumWidth: Kirigami.Units.gridUnit * 30
+            ColumnLayout {
+                visible: !!(page.readBack && page.readBack.slots && page.readBack.slots.length)
+                Repeater {
+                    model: (page.readBack && page.readBack.slots) || []
+                    delegate: QQC2.Label {
+                        required property var modelData
+                        objectName: "readBackSlot"
+                        text: page.slotText(modelData)
+                        wrapMode: Text.Wrap
+                        Layout.maximumWidth: Kirigami.Units.gridUnit * 30
+                    }
                 }
             }
 
             Kirigami.Separator { Kirigami.FormData.label: i18nd("kcm_sparky_tokens", "Libraries on this computer"); Kirigami.FormData.isSection: true }
-            Repeater {
+            GridLayout {
+                columns: 2
+                Repeater {
+                    model: page.libraries
+                    delegate: QQC2.Label {
+                        required property var modelData
+                        text: modelData.name + ":"
+                        Layout.row: index
+                        Layout.column: 0
+                        Layout.alignment: Qt.AlignRight | Qt.AlignTop
+                        required property int index
+                    }
+                }
+                Repeater {
                 model: page.libraries
                 delegate: QQC2.Label {
                     required property var modelData
-                    Kirigami.FormData.label: modelData.name + ":"
+                    required property int index
+                    Layout.row: index
+                    Layout.column: 1
                     wrapMode: Text.Wrap
                     Layout.maximumWidth: Kirigami.Units.gridUnit * 30
                     text: modelData.installed
@@ -265,6 +290,7 @@ KCM.SimpleKCM {
                                                   : i18nd("kcm_sparky_tokens", "%1, by %2", modelData.path, modelData.maker))
                           : i18nd("kcm_sparky_tokens", "not installed (package %1, by %2)", modelData.package, modelData.maker)
                     opacity: modelData.installed ? 1 : 0.8
+                }
                 }
             }
             QQC2.Button {
