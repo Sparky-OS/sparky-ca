@@ -9,7 +9,7 @@
       "product": "SafeNet Authentication Client",
       "maker": "Thales",
       "version": "10.9.4723",
-      "released": "2025-03-19",
+      "released": "2024-12",
       "publisher": "DigiCert",
       "publisher_role": "distributor",
       "maker_channel": "Thales publishes it only to its customers, in its support portal (an account is needed); certificate authorities, its customers, publish it to their certificate holders. DigiCert's copy is the newest Linux build any of them publishes openly (10.9 GA, also at Sectigo).",
