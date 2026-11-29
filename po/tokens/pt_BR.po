@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: sparky-ca 2.0.7\n"
+"Project-Id-Version: sparky-ca 2.0.8\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -43,17 +43,8 @@ msgstr "A biblioteca escolhida nesta página, %1, não está mais neste computad
 msgid "The token %1 needs %2 by %3, which is not installed on this computer."
 msgstr "O token %1 precisa de %2, da %3, que não está instalado neste computador."
 
-msgid "%1 offers it for Linux (%2, %3 MB, for %4): %5"
-msgstr "%1 o oferece para Linux (%2, %3 MB, para %4): %5"
-
-msgid "Its licence does not allow passing it on, so the edition cannot ship it or download it for you."
-msgstr "A licença dele não permite repassá-lo; por isso a edição não pode distribuí-lo nem baixá-lo por você."
-
-msgid "The edition does not ship or download makers' closed libraries."
-msgstr "A edição não distribui nem baixa bibliotecas fechadas dos fabricantes."
-
-msgid "Once it is installed, the token is used by itself."
-msgstr "Depois de instalado, o token passa a ser usado sozinho."
+msgid "Its maker's software is installed from the Token software tab, in its current version; once it is installed, the token is used by itself."
+msgstr "O programa do fabricante é instalado na aba Programas dos tokens, na versão atual; depois de instalado, o token passa a ser usado sozinho."
 
 msgid "Slot %1, %2: no token"
 msgstr "Slot %1, %2: nenhum token"
@@ -66,6 +57,15 @@ msgstr "Slot %1, %2: token não reconhecido por esta biblioteca"
 
 msgid "Slot %1, %2: %3"
 msgstr "Slot %1, %2: %3"
+
+msgid "This computer"
+msgstr "Este computador"
+
+msgid "Token software"
+msgstr "Programas dos tokens"
+
+msgid "Install its software…"
+msgstr "Instalar o programa…"
 
 msgid "Readers and tokens"
 msgstr "Leitoras e tokens"
@@ -177,4 +177,166 @@ msgstr "A mudança não foi feita: a autenticação foi cancelada ou recusada."
 
 msgid "The change was not made: %1"
 msgstr "A mudança não foi feita: %1"
+
+msgid "Sparky CA's token software helper is missing: %1"
+msgstr "Falta o auxiliar de programas de token do Sparky CA: %1"
+
+msgid "Nothing was changed: authentication was cancelled or refused."
+msgstr "Nada foi alterado: a autenticação foi cancelada ou recusada."
+
+msgid "Nothing was downloaded: this computer could not reach the address (%1). Check the connection and try again."
+msgstr "Nada foi baixado: este computador não alcançou o endereço (%1). Verifique a conexão e tente de novo."
+
+msgid "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address."
+msgstr "Nada foi instalado: o arquivo não está mais no endereço que a edição conhece (resposta %1). O fabricante ou o distribuidor o moveu; a lista de programas de token da edição precisa do novo endereço."
+
+msgid "Nothing was installed: the server refused the download (answer %1). Try again later."
+msgstr "Nada foi instalado: o servidor recusou o download (resposta %1). Tente mais tarde."
+
+msgid "Nothing was installed: the download was interrupted. Try again."
+msgstr "Nada foi instalado: o download foi interrompido. Tente de novo."
+
+msgid "Nothing was installed: the file at the address is not the one the edition checked (its size changed). It may be a newer release; the edition's list of token software needs to be reviewed for it."
+msgstr "Nada foi instalado: o arquivo no endereço não é o que a edição conferiu (o tamanho mudou). Pode ser uma versão nova; a lista de programas de token da edição precisa ser revista para ela."
+
+msgid "Nothing was installed: the downloaded file does not match the one the edition checked (its SHA-256 differs), so it was deleted."
+msgstr "Nada foi instalado: o arquivo baixado não confere com o que a edição conferiu (o SHA-256 é outro), por isso foi apagado."
+
+msgid "Nothing was installed: the maker's signature on the package does not verify, so it was deleted."
+msgstr "Nada foi instalado: a assinatura do fabricante no pacote não confere, por isso ele foi apagado."
+
+msgid "The package has to be downloaded and checked again before it is installed."
+msgstr "O pacote precisa ser baixado e conferido de novo antes de ser instalado."
+
+msgid "Nothing was installed: the maker's licence was not accepted."
+msgstr "Nada foi instalado: a licença do fabricante não foi aceita."
+
+msgid "Nothing was installed: this package needs 32-bit (i386) packages, which this computer does not take yet."
+msgstr "Nada foi instalado: este pacote precisa de pacotes de 32 bits (i386), que este computador ainda não aceita."
+
+msgid "The package manager could not install or remove the package: %1"
+msgstr "O gerenciador de pacotes não conseguiu instalar ou remover o pacote: %1"
+
+msgid "The package was installed, but its library %1 is not where the maker puts it."
+msgstr "O pacote foi instalado, mas a biblioteca %1 não está onde o fabricante a coloca."
+
+msgid "That software is not installed."
+msgstr "Esse programa não está instalado."
+
+msgid "The token software helper failed: %1"
+msgstr "O auxiliar de programas de token falhou: %1"
+
+msgid "Installed. The token is used by itself from now on."
+msgstr "Instalado. O token passa a ser usado sozinho."
+
+msgid "Removed."
+msgstr "Removido."
+
+msgid "%1 MB"
+msgstr "%1 MB"
+
+msgid "Installed: %1, the maker's current version."
+msgstr "Instalado: %1, a versão atual do fabricante."
+
+msgid "Installed: %1. The maker's current version is %2."
+msgstr "Instalado: %1. A versão atual do fabricante é %2."
+
+msgid "Not installed."
+msgstr "Não instalado."
+
+msgid "from %1, its maker"
+msgstr "de %1, o fabricante"
+
+msgid "from %1, the certificate authority that keeps the maker's last package"
+msgstr "de %1, a autoridade certificadora que guarda o último pacote do fabricante"
+
+msgid "from %1, a distributor of %2"
+msgstr "de %1, um distribuidor da %2"
+
+msgid "%1 %2 by %3 (%4), %5, a download of %6."
+msgstr "%1 %2 da %3 (%4), %5, um download de %6."
+
+msgid "Its maker's package needs 32-bit (i386) libraries: installing it adds the i386 architecture to this computer and the packages apt names for it. Dexon's newest release, 2.0.8, has only a 32-bit library, which 64-bit programs cannot load."
+msgstr "O pacote do fabricante precisa de bibliotecas de 32 bits (i386): instalá-lo acrescenta a arquitetura i386 a este computador e os pacotes que o apt indicar para ela. A versão mais nova da Dexon, 2.0.8, tem só uma biblioteca de 32 bits, que programas de 64 bits não carregam."
+
+msgid "Its maker's installer runs a smart card service of its own (pcscd_wd) beside the system's, and leaves two of its folders writable by every user."
+msgstr "O instalador do fabricante roda um serviço de cartão inteligente próprio (pcscd_wd) ao lado do sistema e deixa duas pastas suas graváveis por todos os usuários."
+
+msgid "This package dates from 2015; whether it still opens the token on this system is known only with the token."
+msgstr "Este pacote é de 2015; se ele ainda abre o token neste sistema só se sabe com o token."
+
+msgid "Its licence is personal and cannot be passed on, and its copies may not be placed on a public server."
+msgstr "A licença é pessoal e não pode ser repassada, e as cópias não podem ser postas num servidor público."
+
+msgid "Its licence does not let it be passed to third parties without the maker's written consent."
+msgstr "A licença não permite repassá-lo a terceiros sem o consentimento por escrito do fabricante."
+
+msgid "No licence text comes with the maker's package."
+msgstr "O pacote do fabricante não traz texto de licença."
+
+msgid "%1 hosts an older copy (%2, %3); the edition installs the maker's current one."
+msgstr "%1 hospeda uma cópia mais antiga (%2, %3); a edição instala a atual do fabricante."
+
+msgid "Each token's own software, from its maker. Nothing is downloaded until you choose Install; the file is checked against the copy the edition reviewed before anything is installed, and the maker's licence is shown first."
+msgstr "O programa de cada token, do próprio fabricante. Nada é baixado até você escolher Instalar; o arquivo é conferido com a cópia que a edição revisou antes de qualquer instalação, e a licença do fabricante é mostrada antes."
+
+msgid "This connection is metered: each download below counts against it, with the size shown on its button."
+msgstr "Esta conexão é limitada: cada download abaixo conta nela, com o tamanho mostrado no botão."
+
+msgid "%1 (ICP-Brasil)"
+msgstr "%1 (ICP-Brasil)"
+
+msgid "Served by %1, which is installed: nothing else to install."
+msgstr "Atendido pelo %1, que está instalado: não há mais nada a instalar."
+
+msgid "Served by %1 (package %2), which is not installed."
+msgstr "Atendido pelo %1 (pacote %2), que não está instalado."
+
+msgid "%1 can serve this token too, without the maker's software."
+msgstr "O %1 também atende este token, sem o programa do fabricante."
+
+msgid "Installing accepts %1's licence for it, shown before it is installed. %2"
+msgstr "Instalar aceita a licença da %1 para ele, mostrada antes da instalação. %2"
+
+msgid "Install (%1)"
+msgstr "Instalar (%1)"
+
+msgid "Update to %1 (%2)"
+msgstr "Atualizar para %1 (%2)"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Open the maker's token manager"
+msgstr "Abrir o gerenciador de tokens do fabricante"
+
+msgid "PJeOffice Pro settings"
+msgstr "Configurações do PJeOffice Pro"
+
+msgid "Install %1"
+msgstr "Instalar %1"
+
+msgid "%1 will be downloaded from %2 (%3)."
+msgstr "%1 serão baixados de %2 (%3)."
+
+msgid "This connection is metered."
+msgstr "Esta conexão é limitada."
+
+msgid "%1's licence"
+msgstr "Licença da %1"
+
+msgid "The maker's package carries no licence text."
+msgstr "O pacote do fabricante não traz texto de licença."
+
+msgid "Accept and install"
+msgstr "Aceitar e instalar"
+
+msgid "Do not install"
+msgstr "Não instalar"
+
+msgid "Remove %1"
+msgstr "Remover %1"
+
+msgid "The token stops working on this computer until its software is installed again."
+msgstr "O token deixa de funcionar neste computador até o programa ser instalado de novo."
 

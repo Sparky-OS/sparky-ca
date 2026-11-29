@@ -1,0 +1,374 @@
+#!/usr/bin/python3 -I
+# SPDX-FileCopyrightText: 2026 Daniel Campos Ramos
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""A token's software, installed from its maker on the person's word (row 498).
+
+Tokens and Smart Cards, Token software, runs this: `list` as the person; `fetch`, `install` and `remove` as root
+through polkit (pkexec, action org.sparkylinux.sparkyca.token-software); `licence` as the person, from the file
+`fetch` verified. Each package is fetched from the address in the reviewed catalogue, checked against its SHA-256
+(and, for an archive, the package inside it against its own), and installed by apt as its maker ships it. Nothing is
+fetched or installed without the person's command, and every failure is answered with its own code, which the page
+says in the person's language. The answer is one JSON object on standard output; exit 0 only on success.
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import ssl
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.request
+import zipfile
+
+CATALOGUE = "/usr/share/sparky-ca/token-software.json"
+TOKENS = "/usr/share/sparky/sparky-stereo-hardware/tokens/tokens.json"
+CACHE = "/var/cache/sparky-ca/token-software"
+STATE = "/var/lib/sparky-ca/token-software"
+HARDWARE = "/usr/bin/sparky-stereo-pkcs11"
+ENV = {"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C.UTF-8", "DEBIAN_FRONTEND": "noninteractive"}
+
+
+class Failure(Exception):
+    def __init__(self, code, **detail):
+        super().__init__(code)
+        self.code = code
+        self.detail = detail
+
+
+def answer(obj, status=0):
+    sys.stdout.write(json.dumps(obj, ensure_ascii=False, sort_keys=True) + "\n")
+    sys.exit(status)
+
+
+def load_catalogue():
+    with open(CATALOGUE, encoding="utf-8") as f:
+        data = json.load(f)
+    entries = {}
+    for e in data.get("software", []):
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,40}", e.get("id", "")):
+            continue
+        if not str(e.get("url", "")).startswith("https://") or not re.fullmatch(r"[0-9a-f]{64}", e.get("sha256", "")):
+            continue
+        entries[e["id"]] = e
+    return data, entries
+
+
+def entry(entries, ident):
+    if ident not in entries:
+        raise Failure("unknown-software", id=ident)
+    return entries[ident]
+
+
+def sha256_of(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def installed_version(package):
+    r = subprocess.run(["dpkg-query", "-W", "-f", "${db:Status-Abbrev}\t${Version}", package], capture_output=True, text=True, env=ENV)
+    if r.returncode != 0:
+        return ""
+    status, _, version = r.stdout.partition("\t")
+    return version if status.startswith("ii") else ""
+
+
+def metered():
+    """NetworkManager's Metered property: 1 yes, 3 guess-yes; anything unreadable is unknown."""
+    try:
+        r = subprocess.run(["busctl", "--system", "get-property", "org.freedesktop.NetworkManager", "/org/freedesktop/NetworkManager",
+                            "org.freedesktop.NetworkManager", "Metered"], capture_output=True, text=True, timeout=5, env=ENV)
+    except (OSError, subprocess.TimeoutExpired):
+        return "unknown"
+    m = re.fullmatch(r"u (\d+)\s*", r.stdout)
+    if r.returncode != 0 or not m:
+        return "unknown"
+    return "yes" if m.group(1) in ("1", "3") else "no"
+
+
+def paths(e):
+    folder = os.path.join(CACHE, e["id"])
+    download = os.path.join(folder, os.path.basename(urllib.request.url2pathname(e["url"].split("?")[0])))
+    package = os.path.join(folder, e["package"] + ".deb") if e.get("member") else download
+    return folder, download, package
+
+
+def cached_state(e):
+    folder, download, package = paths(e)
+    marker = os.path.join(folder, "verified")
+    if not os.path.isfile(marker) or not os.path.isfile(package):
+        return "absent"
+    try:
+        with open(marker, encoding="utf-8") as f:
+            return "verified" if f.read().strip() == e.get("member_sha256", e["sha256"]) else "stale"
+    except OSError:
+        return "absent"
+
+
+def describe(e):
+    version = installed_version(e["package"])
+    module = e.get("module", "")
+    state = "absent"
+    if version:
+        state = "installed" if version == e["version"] else "other-version"
+    manager = e.get("manager") or ""
+    return {
+        "id": e["id"], "library": e.get("library", ""), "product": e["product"], "maker": e["maker"], "version": e["version"],
+        "released": e.get("released", ""), "publisher": e["publisher"], "publisher_role": e.get("publisher_role", ""),
+        "maker_channel": e.get("maker_channel", ""), "url": e["url"], "size": e["size"], "package": e["package"],
+        "installed_version": version, "state": state, "module": module, "module_present": bool(module) and os.path.exists(module),
+        "manager": manager if manager and os.path.exists(manager) else "", "licence": e.get("licence", ""), "terms": e.get("terms", ""), "terms_code": e.get("terms_code", ""),
+        "elsewhere": e.get("elsewhere"), "notes": e.get("notes", []), "foreign": e.get("foreign", []), "cached": cached_state(e),
+    }
+
+
+def cmd_list(entries):
+    software = [describe(e) for e in entries.values()]
+    by_library = {s["library"]: s["id"] for s in software}
+    tokens = []
+    try:
+        with open(TOKENS, encoding="utf-8") as f:
+            table = json.load(f)
+    except (OSError, ValueError):
+        table = {"tokens": [], "libraries": []}
+    libraries = {l["id"]: l for l in table.get("libraries", [])}
+    for t in table.get("tokens", []):
+        row = {"id": t["id"], "name": t["name"], "maker": t.get("maker", ""), "icp": bool(t.get("icp")), "software": [], "free": []}
+        for lib in t.get("libraries", []):
+            if lib in by_library:
+                row["software"].append(by_library[lib])
+            elif libraries.get(lib, {}).get("kind") == "free":
+                l = libraries[lib]
+                row["free"].append({"id": lib, "name": l.get("name", lib), "package": l.get("package", ""),
+                                    "installed": bool(l.get("package")) and bool(installed_version(l["package"]))})
+        tokens.append(row)
+    tokens.sort(key=lambda r: (not r["icp"], r["name"].casefold()))
+    answer({"software": software, "tokens": tokens, "metered": metered()})
+
+
+def require_root():
+    if os.geteuid() != 0:
+        raise Failure("needs-root")
+
+
+def fetch_file(url, target, expected_size):
+    context = ssl.create_default_context()
+
+    class HttpsOnly(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            if not newurl.startswith("https://"):
+                raise Failure("address-moved", url=newurl)
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+    opener = urllib.request.build_opener(HttpsOnly, urllib.request.HTTPSHandler(context=context))
+    request = urllib.request.Request(url, headers={"User-Agent": "sparky-ca-token-software"})
+    try:
+        with opener.open(request, timeout=60) as response, open(target, "wb") as out:
+            length = response.headers.get("Content-Length")
+            if length is not None and int(length) != expected_size:
+                raise Failure("size-changed", expected=expected_size, got=int(length))
+            got = 0
+            while True:
+                block = response.read(1 << 20)
+                if not block:
+                    break
+                got += len(block)
+                if got > expected_size:
+                    raise Failure("size-changed", expected=expected_size, got=got)
+                out.write(block)
+    except urllib.error.HTTPError as error:
+        raise Failure("address-moved" if error.code in (301, 302, 303, 307, 308, 404, 410) else "server-refused", status=error.code, url=url)
+    except urllib.error.URLError as error:
+        raise Failure("no-connection", reason=str(error.reason))
+    except (TimeoutError, ConnectionError, ssl.SSLError) as error:
+        raise Failure("download-failed", reason=str(error))
+    if got != expected_size:
+        raise Failure("download-incomplete", expected=expected_size, got=got)
+
+
+def verify_signature(e, archive, folder):
+    """The maker's detached signature, checked with gpgv against the key the maker put beside it (same origin)."""
+    if not e.get("signature") or not e.get("signature_key"):
+        return "none"
+    gpgv = shutil.which("gpgv", path=ENV["PATH"])
+    gpg = shutil.which("gpg", path=ENV["PATH"])
+    if not gpgv or not gpg:
+        return "unchecked"
+    with zipfile.ZipFile(archive) as z, tempfile.TemporaryDirectory(dir=folder) as work:
+        key = os.path.join(work, "key.asc")
+        sig = os.path.join(work, "package.asc")
+        ring = os.path.join(work, "key.gpg")
+        with open(key, "wb") as f:
+            f.write(z.read(e["signature_key"]))
+        with open(sig, "wb") as f:
+            f.write(z.read(e["signature"]))
+        r = subprocess.run([gpg, "--batch", "--homedir", work, "--dearmor", "--output", ring, key], capture_output=True, env=ENV)
+        if r.returncode != 0:
+            raise Failure("signature-unreadable")
+        r = subprocess.run([gpgv, "--keyring", ring, sig, os.path.join(folder, e["package"] + ".deb")], capture_output=True, text=True, env=ENV)
+        if r.returncode != 0:
+            raise Failure("signature-bad", detail=r.stderr.strip()[-300:])
+    return "good"
+
+
+def cmd_fetch(entries, ident):
+    require_root()
+    e = entry(entries, ident)
+    folder, download, package = paths(e)
+    os.makedirs(folder, mode=0o755, exist_ok=True)
+    for name in os.listdir(folder):
+        os.unlink(os.path.join(folder, name))
+    part = download + ".part"
+    try:
+        fetch_file(e["url"], part, e["size"])
+        digest = sha256_of(part)
+        if digest != e["sha256"]:
+            raise Failure("checksum-mismatch", expected=e["sha256"], got=digest)
+        os.rename(part, download)
+        signature = "none"
+        if e.get("member"):
+            if not zipfile.is_zipfile(download):
+                raise Failure("archive-unreadable")
+            with zipfile.ZipFile(download) as z:
+                try:
+                    info = z.getinfo(e["member"])
+                except KeyError:
+                    raise Failure("package-missing", member=e["member"])
+                if info.file_size != e["member_size"]:
+                    raise Failure("package-checksum-mismatch", expected=e["member_sha256"], got="size %d" % info.file_size)
+                with z.open(info) as src, open(package, "wb") as out:
+                    shutil.copyfileobj(src, out)
+            digest = sha256_of(package)
+            if digest != e["member_sha256"]:
+                raise Failure("package-checksum-mismatch", expected=e["member_sha256"], got=digest)
+            signature = verify_signature(e, download, folder)
+            os.unlink(download)
+        r = subprocess.run(["dpkg-deb", "-f", package, "Package"], capture_output=True, text=True, env=ENV)
+        if r.returncode != 0 or r.stdout.strip() != e["package"]:
+            raise Failure("package-unexpected", got=r.stdout.strip())
+        os.chmod(package, 0o644)
+        with open(os.path.join(folder, "verified"), "w", encoding="utf-8") as f:
+            f.write(e.get("member_sha256", e["sha256"]) + "\n")
+    except Failure:
+        for name in os.listdir(folder):
+            os.unlink(os.path.join(folder, name))
+        raise
+    answer({"result": "verified", "id": ident, "size": e["size"], "sha256": e["sha256"], "signature": signature})
+
+
+def cmd_licence(entries, ident):
+    e = entry(entries, ident)
+    if cached_state(e) != "verified":
+        raise Failure("not-fetched", id=ident)
+    _, _, package = paths(e)
+    text = ""
+    if e.get("licence"):
+        r = subprocess.run(["dpkg-deb", "--fsys-tarfile", package], capture_output=True, env=ENV)
+        if r.returncode == 0:
+            import io
+            import tarfile
+            with tarfile.open(fileobj=io.BytesIO(r.stdout)) as t:
+                for m in t.getmembers():
+                    if m.isfile() and m.name.lstrip(".") == e["licence"]:
+                        data = t.extractfile(m).read()
+                        if m.name.endswith(".gz"):
+                            import gzip
+                            data = gzip.decompress(data)
+                        text = data.decode("utf-8", "replace")
+                        break
+    answer({"id": ident, "licence": text, "path": e.get("licence", ""), "terms": e.get("terms", "")})
+
+
+def apt(args):
+    r = subprocess.run(["apt-get", "-y", "-o", "Dpkg::Use-Pty=0", "-o", "DPkg::Lock::Timeout=120"] + args, capture_output=True, text=True, env=ENV)
+    return r.returncode, (r.stdout + r.stderr)[-1500:]
+
+
+def decide_again():
+    if os.access(HARDWARE, os.X_OK):
+        subprocess.run([HARDWARE, "--apply"], capture_output=True, env=ENV)
+
+
+def cmd_install(entries, ident, accepted, foreign_ok):
+    require_root()
+    e = entry(entries, ident)
+    if not accepted:
+        raise Failure("licence-not-accepted", id=ident)
+    if cached_state(e) != "verified":
+        raise Failure("not-fetched", id=ident)
+    _, _, package = paths(e)
+    if sha256_of(package) != e.get("member_sha256", e["sha256"]):
+        raise Failure("checksum-mismatch", id=ident)
+    foreign = e.get("foreign", [])
+    if foreign:
+        current = subprocess.run(["dpkg", "--print-foreign-architectures"], capture_output=True, text=True, env=ENV).stdout.split()
+        missing = [a for a in foreign if a not in current]
+        if missing and not foreign_ok:
+            raise Failure("needs-foreign-architecture", architectures=missing)
+        for a in missing:
+            subprocess.run(["dpkg", "--add-architecture", a], check=True, env=ENV)
+        if missing:
+            code, log = apt(["update"])
+            if code != 0:
+                raise Failure("apt-failed", log=log)
+    code, log = apt(["install", "--no-install-recommends", package])
+    if code != 0:
+        raise Failure("apt-failed", log=log)
+    os.makedirs(STATE, mode=0o755, exist_ok=True)
+    with open(os.path.join(STATE, ident + ".json"), "w", encoding="utf-8") as f:
+        json.dump({"id": ident, "package": e["package"], "version": installed_version(e["package"]), "sha256": e.get("member_sha256", e["sha256"]),
+                   "url": e["url"]}, f, sort_keys=True)
+    decide_again()
+    if e.get("module") and not os.path.exists(e["module"]):
+        raise Failure("module-missing", module=e["module"])
+    answer({"result": "installed", "id": ident, "version": installed_version(e["package"]), "module": e.get("module", "")})
+
+
+def cmd_remove(entries, ident):
+    require_root()
+    e = entry(entries, ident)
+    if not installed_version(e["package"]):
+        raise Failure("not-installed", id=ident)
+    code, log = apt(["remove", e["package"]])
+    if code != 0:
+        raise Failure("apt-failed", log=log)
+    try:
+        os.unlink(os.path.join(STATE, ident + ".json"))
+    except FileNotFoundError:
+        pass
+    decide_again()
+    answer({"result": "removed", "id": ident})
+
+
+def main(argv):
+    if not argv:
+        raise Failure("usage")
+    _, entries = load_catalogue()
+    command, rest = argv[0], argv[1:]
+    if command == "list":
+        cmd_list(entries)
+    if not rest or not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,40}", rest[0]):
+        raise Failure("usage")
+    if command == "fetch":
+        cmd_fetch(entries, rest[0])
+    if command == "licence":
+        cmd_licence(entries, rest[0])
+    if command == "install":
+        cmd_install(entries, rest[0], "--accept-licence" in rest[1:], "--add-foreign-architecture" in rest[1:])
+    if command == "remove":
+        cmd_remove(entries, rest[0])
+    raise Failure("usage")
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except Failure as failure:
+        answer({"error": failure.code, "detail": failure.detail}, 1)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        answer({"error": "internal", "detail": {"reason": str(error)}}, 2)

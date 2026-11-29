@@ -1,3 +1,22 @@
+sparky-ca (2.0.8) forky; urgency=medium
+
+  * Tokens and Smart Cards gains a second tab, Token software (row 498,
+    continuation 2; Daniel, 2026-11-29: "provide a per token installer tab
+    inside sparky-ca, instead of inside aptus, link it to pjeoffice"): one
+    installer per token, the maker's package for it in the maker's current
+    version (SafeNet Authentication Client 10.9.4723, SafeSign Identity
+    Client 4.7.0.0, DXSafe 2.0.4, WD Tokentool ICP 1.1.2-9), fetched from
+    the maker or its distributor only when the person installs it, the size
+    said first, checked against the reviewed SHA-256 (and the maker's
+    signature where it ships one), its licence shown before it is
+    installed by apt, removed the same way; each failure said in its own
+    words in ten languages. The helper is /usr/libexec/sparky-ca/token-software,
+    run through polkit (org.sparkylinux.sparkyca.token-software,
+    auth_admin_keep). A token whose library is missing opens this tab;
+    the tab leads to PJeOffice Pro's settings.
+
+ -- Daniel Ramos (Capitain Jack) <Capitain_Jack@yahoo.com>  Sun, 29 Nov 2026 16:00:00 -0300
+
 sparky-ca (2.0.7) forky; urgency=medium
 
   * A second System Settings page beside Certificates, Tokens and Smart Cards

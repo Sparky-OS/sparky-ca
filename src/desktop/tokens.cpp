@@ -7,13 +7,21 @@
 #include <QJsonObject>
 #include <QProcess>
 
-TokenSettings::TokenSettings(QObject *parent)
+TokenSettings::TokenSettings(QObject *parent, const QVariantList &args)
     : QObject(parent)
     , m_helper(qEnvironmentVariableIsSet("SPARKY_TOKENS_HELPER") ? qEnvironmentVariable("SPARKY_TOKENS_HELPER")
                                                                  : QStringLiteral("/usr/bin/sparky-stereo-pkcs11"))
     , m_pkexec(qEnvironmentVariableIsSet("SPARKY_TOKENS_PKEXEC") ? qEnvironmentVariable("SPARKY_TOKENS_PKEXEC") : QStringLiteral("pkexec"))
+    , m_software_helper(qEnvironmentVariableIsSet("SPARKY_TOKEN_SOFTWARE") ? qEnvironmentVariable("SPARKY_TOKEN_SOFTWARE")
+                                                                           : QStringLiteral("/usr/libexec/sparky-ca/token-software"))
 {
+    if (!args.isEmpty() && args.first().toString() == QLatin1String("software")) {
+        m_initialTab = 1;
+        if (args.size() > 1)
+            m_focusToken = args.at(1).toString();
+    }
     refresh();
+    refreshSoftware();
 }
 
 bool TokenSettings::helperFound() const
@@ -108,4 +116,157 @@ void TokenSettings::choose(const QString &value)
         m_loaded = true;
         Q_EMIT reportChanged();
     });
+}
+
+void TokenSettings::setSoftwareMessage(const QString &message, bool failed)
+{
+    m_softwareMessage = message;
+    m_softwareFailed = failed;
+    Q_EMIT softwareMessageChanged();
+}
+
+void TokenSettings::runSoftware(const QStringList &arguments, bool privileged, std::function<void(int, const QVariantMap &)> done)
+{
+    if (!QFileInfo(m_software_helper).isExecutable()) {
+        setSoftwareMessage(i18nd("kcm_sparky_tokens", "Sparky CA's token software helper is missing: %1", m_software_helper), true);
+        return;
+    }
+    m_softwareBusy = true;
+    Q_EMIT softwareBusyChanged();
+    auto process = new QProcess(this);
+    connect(process, &QProcess::finished, this, [this, process, done](int code, QProcess::ExitStatus status) {
+        const QVariantMap reply = lastJson(process->readAllStandardOutput());
+        process->deleteLater();
+        m_softwareBusy = false;
+        Q_EMIT softwareBusyChanged();
+        done(status == QProcess::NormalExit ? code : -1, reply);
+    });
+    connect(process, &QProcess::errorOccurred, this, [this, process](QProcess::ProcessError error) {
+        if (error != QProcess::FailedToStart)
+            return;
+        process->deleteLater();
+        m_softwareBusy = false;
+        Q_EMIT softwareBusyChanged();
+        setSoftwareMessage(i18nd("kcm_sparky_tokens", "%1 could not be started.", m_pkexec), true);
+    });
+    if (privileged)
+        process->start(m_pkexec, QStringList{m_software_helper} + arguments);
+    else
+        process->start(m_software_helper, arguments);
+}
+
+QString TokenSettings::failureText(const QString &code, const QVariantMap &detail) const
+{
+    const auto d = [&detail](const char *key) {
+        return detail.value(QString::fromLatin1(key)).toString();
+    };
+    if (code == QLatin1String("authentication"))
+        return i18nd("kcm_sparky_tokens", "Nothing was changed: authentication was cancelled or refused.");
+    if (code == QLatin1String("no-connection"))
+        return i18nd("kcm_sparky_tokens", "Nothing was downloaded: this computer could not reach the address (%1). Check the connection and try again.", d("reason"));
+    if (code == QLatin1String("address-moved"))
+        return i18nd("kcm_sparky_tokens", "Nothing was installed: the file is no longer at the address the edition knows (answer %1). The maker or its distributor moved it; the edition's list of token software needs its new address.", d("status"));
+    if (code == QLatin1String("server-refused"))
+        return i18nd("kcm_sparky_tokens", "Nothing was installed: the server refused the download (answer %1). Try again later.", d("status"));
+    if (code == QLatin1String("download-failed") || code == QLatin1String("download-incomplete"))
+        return i18nd("kcm_sparky_tokens", "Nothing was installed: the download was interrupted. Try again.");
+    if (code == QLatin1String("size-changed"))
+        return i18nd("kcm_sparky_tokens", "Nothing was installed: the file at the address is not the one the edition checked (its size changed). It may be a newer release; the edition's list of token software needs to be reviewed for it.");
+    if (code == QLatin1String("checksum-mismatch") || code == QLatin1String("package-checksum-mismatch") || code == QLatin1String("package-unexpected") || code == QLatin1String("archive-unreadable") || code == QLatin1String("package-missing"))
+        return i18nd("kcm_sparky_tokens", "Nothing was installed: the downloaded file does not match the one the edition checked (its SHA-256 differs), so it was deleted.");
+    if (code == QLatin1String("signature-bad") || code == QLatin1String("signature-unreadable"))
+        return i18nd("kcm_sparky_tokens", "Nothing was installed: the maker's signature on the package does not verify, so it was deleted.");
+    if (code == QLatin1String("not-fetched"))
+        return i18nd("kcm_sparky_tokens", "The package has to be downloaded and checked again before it is installed.");
+    if (code == QLatin1String("licence-not-accepted"))
+        return i18nd("kcm_sparky_tokens", "Nothing was installed: the maker's licence was not accepted.");
+    if (code == QLatin1String("needs-foreign-architecture"))
+        return i18nd("kcm_sparky_tokens", "Nothing was installed: this package needs 32-bit (i386) packages, which this computer does not take yet.");
+    if (code == QLatin1String("apt-failed"))
+        return i18nd("kcm_sparky_tokens", "The package manager could not install or remove the package: %1", d("log").trimmed().split(QLatin1Char('\n')).last());
+    if (code == QLatin1String("module-missing"))
+        return i18nd("kcm_sparky_tokens", "The package was installed, but its library %1 is not where the maker puts it.", d("module"));
+    if (code == QLatin1String("not-installed"))
+        return i18nd("kcm_sparky_tokens", "That software is not installed.");
+    return i18nd("kcm_sparky_tokens", "The token software helper failed: %1", code);
+}
+
+static QString failureOf(int code, const QVariantMap &reply)
+{
+    if (code == 126 || code == 127)
+        return QStringLiteral("authentication");
+    const QString error = reply.value(QStringLiteral("error")).toString();
+    return error.isEmpty() ? QStringLiteral("internal") : error;
+}
+
+void TokenSettings::refreshSoftware()
+{
+    runSoftware({QStringLiteral("list")}, false, [this](int code, const QVariantMap &reply) {
+        if (code != 0 || reply.isEmpty()) {
+            setSoftwareMessage(failureText(failureOf(code, reply), reply.value(QStringLiteral("detail")).toMap()), true);
+            return;
+        }
+        m_software = reply;
+        Q_EMIT softwareChanged();
+    });
+}
+
+void TokenSettings::fetchSoftware(const QString &id)
+{
+    setSoftwareMessage(QString(), false);
+    runSoftware({QStringLiteral("fetch"), id}, true, [this, id](int code, const QVariantMap &reply) {
+        if (code != 0) {
+            setSoftwareMessage(failureText(failureOf(code, reply), reply.value(QStringLiteral("detail")).toMap()), true);
+            refreshSoftware();
+            return;
+        }
+        Q_EMIT fetched(id);
+        readLicence(id);
+    });
+}
+
+void TokenSettings::readLicence(const QString &id)
+{
+    runSoftware({QStringLiteral("licence"), id}, false, [this, id](int code, const QVariantMap &reply) {
+        if (code != 0) {
+            setSoftwareMessage(failureText(failureOf(code, reply), reply.value(QStringLiteral("detail")).toMap()), true);
+            return;
+        }
+        Q_EMIT licenceRead(id, reply.value(QStringLiteral("licence")).toString(), reply.value(QStringLiteral("path")).toString(),
+                           reply.value(QStringLiteral("terms")).toString());
+    });
+}
+
+void TokenSettings::installSoftware(const QString &id, bool addForeignArchitecture)
+{
+    QStringList arguments{QStringLiteral("install"), id, QStringLiteral("--accept-licence")};
+    if (addForeignArchitecture)
+        arguments << QStringLiteral("--add-foreign-architecture");
+    runSoftware(arguments, true, [this](int code, const QVariantMap &reply) {
+        if (code != 0)
+            setSoftwareMessage(failureText(failureOf(code, reply), reply.value(QStringLiteral("detail")).toMap()), true);
+        else
+            setSoftwareMessage(i18nd("kcm_sparky_tokens", "Installed. The token is used by itself from now on."), false);
+        refreshSoftware();
+        refresh();
+    });
+}
+
+void TokenSettings::removeSoftware(const QString &id)
+{
+    runSoftware({QStringLiteral("remove"), id}, true, [this](int code, const QVariantMap &reply) {
+        if (code != 0)
+            setSoftwareMessage(failureText(failureOf(code, reply), reply.value(QStringLiteral("detail")).toMap()), true);
+        else
+            setSoftwareMessage(i18nd("kcm_sparky_tokens", "Removed."), false);
+        refreshSoftware();
+        refresh();
+    });
+}
+
+bool TokenSettings::startProgram(const QString &path)
+{
+    if (!QFileInfo(path).isExecutable())
+        return false;
+    return QProcess::startDetached(path, {});
 }

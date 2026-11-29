@@ -17,6 +17,8 @@ KCM.SimpleKCM {
     readonly property var readBack: tokens ? tokens.readBack : ({})
     readonly property bool byHand: !!report.hand
     property string selection: ""
+    property int tab: tokens ? tokens.initialTab : 0
+    property string focusToken: tokens ? tokens.focusToken : ""
 
     function libraryName(path) {
         for (const l of libraries) { if (l.path && l.path === path) return l.name }
@@ -50,12 +52,7 @@ KCM.SimpleKCM {
         const lib = libraries.find(l => l.name === a[1]) || ({})
         const offered = lib.offered || ({})
         let text = i18nd("kcm_sparky_tokens", "The token %1 needs %2 by %3, which is not installed on this computer.", a[0], a[1], a[2])
-        if (offered.by)
-            text += " " + i18nd("kcm_sparky_tokens", "%1 offers it for Linux (%2, %3 MB, for %4): %5", offered.by, offered.version, sizeText(offered.size), offered.systems, offered.url)
-        text += " " + (lib.terms === "no-transfer"
-                       ? i18nd("kcm_sparky_tokens", "Its licence does not allow passing it on, so the edition cannot ship it or download it for you.")
-                       : i18nd("kcm_sparky_tokens", "The edition does not ship or download makers' closed libraries."))
-        text += " " + i18nd("kcm_sparky_tokens", "Once it is installed, the token is used by itself.")
+        text += " " + i18nd("kcm_sparky_tokens", "Its maker's software is installed from the Token software tab, in its current version; once it is installed, the token is used by itself.")
         return text
     }
     function slotText(slot) {
@@ -79,7 +76,25 @@ KCM.SimpleKCM {
     }
     Component.onCompleted: selection = currentSelection()
 
+    header: QQC2.TabBar {
+        id: tabs
+        currentIndex: page.tab
+        onCurrentIndexChanged: page.tab = currentIndex
+        QQC2.TabButton { text: i18nd("kcm_sparky_tokens", "This computer") }
+        QQC2.TabButton { objectName: "softwareTab"; text: i18nd("kcm_sparky_tokens", "Token software") }
+    }
+
     ColumnLayout {
+    spacing: Kirigami.Units.largeSpacing
+    TokenSoftwareView {
+        Layout.fillWidth: true
+        visible: page.tab === 1
+        tokens: page.tokens
+        focusToken: page.focusToken
+    }
+    ColumnLayout {
+        visible: page.tab === 0
+        Layout.fillWidth: true
         spacing: Kirigami.Units.largeSpacing
 
         Kirigami.InlineMessage {
@@ -98,6 +113,13 @@ KCM.SimpleKCM {
                 visible: true
                 type: Kirigami.MessageType.Warning
                 text: page.missingText(modelData)
+                actions: [
+                    Kirigami.Action {
+                        text: i18nd("kcm_sparky_tokens", "Install its software…")
+                        icon.name: "download"
+                        onTriggered: { page.focusToken = modelData.args[0]; page.tab = 1 }
+                    }
+                ]
             }
         }
 
@@ -302,5 +324,6 @@ KCM.SimpleKCM {
                 onClicked: page.tokens.refresh()
             }
         }
+    }
     }
 }

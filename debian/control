@@ -28,11 +28,15 @@ Build-Depends: appstream,
 
 Package: sparky-ca
 Architecture: amd64
-Depends: ca-certificates,
-         sparky-stereo-hardware (>= 0.1.48~),
+Depends: apt,
+         ca-certificates,
+         gpgv,
+         sparky-stereo-hardware (>= 0.1.49~),
          kwallet6,
          libnss3-tools,
+         pkexec,
          polkitd,
+         python3,
          qml6-module-org-kde-kcmutils,
          qml6-module-org-kde-kirigami,
          qml6-module-org-kde-ki18n,

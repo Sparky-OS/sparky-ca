@@ -11,9 +11,10 @@ class TokensModule : public KQuickConfigModule
     Q_OBJECT
     Q_PROPERTY(TokenSettings *tokens READ tokens CONSTANT)
 public:
-    TokensModule(QObject *parent, const KPluginMetaData &data)
+    // args: "software" opens the Token software tab, then a token's id or name puts that token first (row 498)
+    TokensModule(QObject *parent, const KPluginMetaData &data, const QVariantList &args)
         : KQuickConfigModule(parent, data)
-        , m_tokens(new TokenSettings(this))
+        , m_tokens(new TokenSettings(this, args))
     {
         setButtons(NoAdditionalButton);
     }
