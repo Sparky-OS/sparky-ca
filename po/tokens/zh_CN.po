@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: sparky-ca 2.0.7\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: Claude Opus 5.5 via Claude Code\n"
+
+msgid "Automatic uses %1 for the token %2."
+msgstr "“自动”为令牌 %2 使用 %1。"
+
+msgid "Automatic uses OpenSC for the card in %1, which the edition's table does not know."
+msgstr "“自动”为 %1 中的卡使用 OpenSC，本发行版的表中没有这张卡。"
+
+msgid "No token is connected: Automatic keeps %1, the library last used for a token."
+msgstr "未连接令牌：“自动”继续使用 %1，即上次为令牌使用的库。"
+
+msgid "Automatic uses OpenSC: a smart card reader is connected."
+msgstr "“自动”使用 OpenSC：已连接智能卡读卡器。"
+
+msgid "Automatic uses SoftHSM: no reader or token is connected, and SoftHSM is installed."
+msgstr "“自动”使用 SoftHSM：未连接读卡器或令牌，且已安装 SoftHSM。"
+
+msgid "Nothing is used: no reader or token is connected, and SoftHSM is not installed."
+msgstr "未使用任何库：未连接读卡器或令牌，且未安装 SoftHSM。"
+
+msgid "Nothing is used for the token %1: its library is not installed, and no other library is used in its place."
+msgstr "令牌 %1 未使用任何库：它的库没有安装，也不会改用其他库。"
+
+msgid "Set by hand in /etc/default/pkcs11-daemon: %1. That setting wins; remove its PKCS11_LIB line to use the choices on this page."
+msgstr "在 /etc/default/pkcs11-daemon 中手动设置：%1。此设置优先；如要使用本页的选择，请删除那里的 PKCS11_LIB 行。"
+
+msgid "PKCS11_LIB in /etc/default/pkcs11-daemon names %1, which is not on this computer, so nothing is used."
+msgstr "/etc/default/pkcs11-daemon 中的 PKCS11_LIB 指向 %1，但此计算机上没有它，因此未使用任何库。"
+
+msgid "Chosen on this page: %1."
+msgstr "在本页选择：%1。"
+
+msgid "The library chosen on this page, %1, is not on this computer any more, so nothing is used in its place."
+msgstr "在本页选择的库 %1 已不在此计算机上，因此不会改用其他库。"
+
+msgid "The token %1 needs %2 by %3, which is not installed on this computer."
+msgstr "令牌 %1 需要 %2（%3），但此计算机上没有安装。"
+
+msgid "%1 offers it for Linux (%2, %3 MB, for %4): %5"
+msgstr "%1 提供 Linux 版本（%2，%3 MB，适用于 %4）：%5"
+
+msgid "Its licence does not allow passing it on, so the edition cannot ship it or download it for you."
+msgstr "它的许可证不允许转让，因此本发行版无法随附它，也无法替您下载。"
+
+msgid "The edition does not ship or download makers' closed libraries."
+msgstr "本发行版不随附也不下载厂商的闭源库。"
+
+msgid "Once it is installed, the token is used by itself."
+msgstr "安装后，该令牌会自动使用。"
+
+msgid "Slot %1, %2: no token"
+msgstr "插槽 %1，%2：没有令牌"
+
+msgid "Slot %1, %2: token “%3” by %4"
+msgstr "插槽 %1，%2：令牌“%3”（%4）"
+
+msgid "Slot %1, %2: token not recognized by this library"
+msgstr "插槽 %1，%2：此库无法识别该令牌"
+
+msgid "Slot %1, %2: %3"
+msgstr "插槽 %1，%2：%3"
+
+msgid "Readers and tokens"
+msgstr "读卡器和令牌"
+
+msgid "The smart card service (pcscd) could not be read: %1"
+msgstr "无法读取智能卡服务（pcscd）：%1"
+
+msgid "No smart card reader or token is connected."
+msgstr "未连接智能卡读卡器或令牌。"
+
+msgid "Reader:"
+msgstr "读卡器："
+
+msgid "%1, a card answering %2"
+msgstr "%1，一张应答为 %2 的卡"
+
+msgid "%1, no card"
+msgstr "%1，没有卡"
+
+msgid "Token:"
+msgstr "令牌："
+
+msgid "%1, used for ICP-Brasil certificates"
+msgstr "%1，用于 ICP-Brasil 证书"
+
+msgid "Library in use"
+msgstr "正在使用的库"
+
+msgid "The token service (pkcs11-daemon) is not installed; the library reaches the programs that use p11-kit."
+msgstr "令牌服务（pkcs11-daemon）未安装；该库会提供给使用 p11-kit 的程序。"
+
+msgid "The token service (pkcs11-daemon) is running with %1."
+msgstr "令牌服务（pkcs11-daemon）正在使用 %1 运行。"
+
+msgid "The token service (pkcs11-daemon) is not running."
+msgstr "令牌服务（pkcs11-daemon）未运行。"
+
+msgid "p11-kit: %1 was changed by hand and is left as it is."
+msgstr "p11-kit：%1 已被手动修改，保持原样。"
+
+msgid "p11-kit: registered by this page in %1."
+msgstr "p11-kit：由本页注册于 %1。"
+
+msgid "p11-kit: registered by its own package."
+msgstr "p11-kit：由其自身的软件包注册。"
+
+msgid "Choose the library"
+msgstr "选择库"
+
+msgid "Automatic, from the tokens and readers connected"
+msgstr "自动，根据已连接的令牌和读卡器"
+
+msgid "%1, by %2 (%3)"
+msgstr "%1，%2 出品（%3）"
+
+msgid "free"
+msgstr "自由"
+
+msgid "closed"
+msgstr "闭源"
+
+msgid "Another library file:"
+msgstr "其他库文件："
+
+msgid "Absolute path of a PKCS#11 library"
+msgstr "PKCS#11 库的绝对路径"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Applying asks for your own password and restarts the token service; no PIN is asked for here."
+msgstr "应用时会询问您自己的密码并重启令牌服务；此处不会询问 PIN。"
+
+msgid "Read back through the token service"
+msgstr "通过令牌服务读回的结果"
+
+msgid "Read back from the library"
+msgstr "从库读回的结果"
+
+msgid "The slots could not be read: %1"
+msgstr "无法读取插槽：%1"
+
+msgid "Libraries on this computer"
+msgstr "此计算机上的库"
+
+msgid "%1, by %2, registered with p11-kit"
+msgstr "%1，%2 出品，已在 p11-kit 中注册"
+
+msgid "%1, by %2"
+msgstr "%1，%2 出品"
+
+msgid "not installed (package %1, by %2)"
+msgstr "未安装（软件包 %1，%2 出品）"
+
+msgid "Look again"
+msgstr "重新检查"
+
+msgid "%1 could not be started."
+msgstr "无法启动 %1。"
+
+msgid "The hardware layer's tool sparky-stereo-pkcs11 is not installed (sparky-stereo-hardware 0.1.48 or newer)."
+msgstr "未安装硬件层的工具 sparky-stereo-pkcs11（sparky-stereo-hardware 0.1.48 或更新版本）。"
+
+msgid "What is connected could not be read: %1"
+msgstr "无法读取已连接的设备：%1"
+
+msgid "The change was not made: authentication was cancelled or refused."
+msgstr "未做更改：身份验证被取消或拒绝。"
+
+msgid "The change was not made: %1"
+msgstr "未做更改：%1"
+

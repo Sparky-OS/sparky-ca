@@ -29,6 +29,7 @@ Build-Depends: appstream,
 Package: sparky-ca
 Architecture: amd64
 Depends: ca-certificates,
+         sparky-stereo-hardware (>= 0.1.48~),
          kwallet6,
          libnss3-tools,
          polkitd,

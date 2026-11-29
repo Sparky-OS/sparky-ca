@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: sparky-ca 2.0.7\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: Claude Opus 5.5 via Claude Code\n"
+
+msgid "Automatic uses %1 for the token %2."
+msgstr "「自動」はトークン %2 に %1 を使います。"
+
+msgid "Automatic uses OpenSC for the card in %1, which the edition's table does not know."
+msgstr "「自動」は %1 のカードに OpenSC を使います。このカードはエディションの表にありません。"
+
+msgid "No token is connected: Automatic keeps %1, the library last used for a token."
+msgstr "トークンが接続されていません。「自動」は、最後にトークンに使ったライブラリ %1 を使い続けます。"
+
+msgid "Automatic uses OpenSC: a smart card reader is connected."
+msgstr "「自動」は OpenSC を使います。スマートカードリーダーが接続されています。"
+
+msgid "Automatic uses SoftHSM: no reader or token is connected, and SoftHSM is installed."
+msgstr "「自動」は SoftHSM を使います。リーダーもトークンも接続されておらず、SoftHSM がインストールされています。"
+
+msgid "Nothing is used: no reader or token is connected, and SoftHSM is not installed."
+msgstr "何も使われていません。リーダーもトークンも接続されておらず、SoftHSM もインストールされていません。"
+
+msgid "Nothing is used for the token %1: its library is not installed, and no other library is used in its place."
+msgstr "トークン %1 には何も使われていません。そのライブラリがインストールされておらず、代わりに別のライブラリが使われることもありません。"
+
+msgid "Set by hand in /etc/default/pkcs11-daemon: %1. That setting wins; remove its PKCS11_LIB line to use the choices on this page."
+msgstr "/etc/default/pkcs11-daemon で手動設定: %1。この設定が優先されます。このページの選択を使うには、そこの PKCS11_LIB の行を削除してください。"
+
+msgid "PKCS11_LIB in /etc/default/pkcs11-daemon names %1, which is not on this computer, so nothing is used."
+msgstr "/etc/default/pkcs11-daemon の PKCS11_LIB が指す %1 はこのコンピューターにないため、何も使われていません。"
+
+msgid "Chosen on this page: %1."
+msgstr "このページで選択: %1。"
+
+msgid "The library chosen on this page, %1, is not on this computer any more, so nothing is used in its place."
+msgstr "このページで選んだライブラリ %1 がこのコンピューターにもうないため、代わりのものは何も使われていません。"
+
+msgid "The token %1 needs %2 by %3, which is not installed on this computer."
+msgstr "トークン %1 には %2 (%3) が必要ですが、このコンピューターにはインストールされていません。"
+
+msgid "%1 offers it for Linux (%2, %3 MB, for %4): %5"
+msgstr "%1 が Linux 用に提供しています (%2、%3 MB、%4 用): %5"
+
+msgid "Its licence does not allow passing it on, so the edition cannot ship it or download it for you."
+msgstr "ライセンスで再配布が認められていないため、このエディションは同梱することも、代わりにダウンロードすることもできません。"
+
+msgid "The edition does not ship or download makers' closed libraries."
+msgstr "このエディションはメーカーのクローズドなライブラリを同梱もダウンロードもしません。"
+
+msgid "Once it is installed, the token is used by itself."
+msgstr "インストールすると、トークンは自動的に使われます。"
+
+msgid "Slot %1, %2: no token"
+msgstr "スロット %1、%2: トークンなし"
+
+msgid "Slot %1, %2: token “%3” by %4"
+msgstr "スロット %1、%2: トークン「%3」(%4)"
+
+msgid "Slot %1, %2: token not recognized by this library"
+msgstr "スロット %1、%2: このライブラリはトークンを認識できません"
+
+msgid "Slot %1, %2: %3"
+msgstr "スロット %1、%2: %3"
+
+msgid "Readers and tokens"
+msgstr "リーダーとトークン"
+
+msgid "The smart card service (pcscd) could not be read: %1"
+msgstr "スマートカードサービス (pcscd) を読み取れませんでした: %1"
+
+msgid "No smart card reader or token is connected."
+msgstr "スマートカードリーダーもトークンも接続されていません。"
+
+msgid "Reader:"
+msgstr "リーダー:"
+
+msgid "%1, a card answering %2"
+msgstr "%1、応答 %2 のカード"
+
+msgid "%1, no card"
+msgstr "%1、カードなし"
+
+msgid "Token:"
+msgstr "トークン:"
+
+msgid "%1, used for ICP-Brasil certificates"
+msgstr "%1、ICP-Brasil 証明書に使用"
+
+msgid "Library in use"
+msgstr "使用中のライブラリ"
+
+msgid "The token service (pkcs11-daemon) is not installed; the library reaches the programs that use p11-kit."
+msgstr "トークンサービス (pkcs11-daemon) はインストールされていません。ライブラリは p11-kit を使うプログラムに届きます。"
+
+msgid "The token service (pkcs11-daemon) is running with %1."
+msgstr "トークンサービス (pkcs11-daemon) は %1 で動作しています。"
+
+msgid "The token service (pkcs11-daemon) is not running."
+msgstr "トークンサービス (pkcs11-daemon) は動作していません。"
+
+msgid "p11-kit: %1 was changed by hand and is left as it is."
+msgstr "p11-kit: %1 は手動で変更されたため、そのままにしています。"
+
+msgid "p11-kit: registered by this page in %1."
+msgstr "p11-kit: このページが %1 に登録しました。"
+
+msgid "p11-kit: registered by its own package."
+msgstr "p11-kit: 自身のパッケージが登録しています。"
+
+msgid "Choose the library"
+msgstr "ライブラリを選ぶ"
+
+msgid "Automatic, from the tokens and readers connected"
+msgstr "自動 (接続されたトークンとリーダーから)"
+
+msgid "%1, by %2 (%3)"
+msgstr "%1、%2 製 (%3)"
+
+msgid "free"
+msgstr "フリー"
+
+msgid "closed"
+msgstr "クローズド"
+
+msgid "Another library file:"
+msgstr "別のライブラリファイル:"
+
+msgid "Absolute path of a PKCS#11 library"
+msgstr "PKCS#11 ライブラリの絶対パス"
+
+msgid "Apply"
+msgstr "適用"
+
+msgid "Applying asks for your own password and restarts the token service; no PIN is asked for here."
+msgstr "適用するとご自身のパスワードを尋ね、トークンサービスを再起動します。ここで PIN を尋ねることはありません。"
+
+msgid "Read back through the token service"
+msgstr "トークンサービス経由で読み直した結果"
+
+msgid "Read back from the library"
+msgstr "ライブラリから読み直した結果"
+
+msgid "The slots could not be read: %1"
+msgstr "スロットを読み取れませんでした: %1"
+
+msgid "Libraries on this computer"
+msgstr "このコンピューターのライブラリ"
+
+msgid "%1, by %2, registered with p11-kit"
+msgstr "%1、%2 製、p11-kit に登録済み"
+
+msgid "%1, by %2"
+msgstr "%1、%2 製"
+
+msgid "not installed (package %1, by %2)"
+msgstr "未インストール (パッケージ %1、%2 製)"
+
+msgid "Look again"
+msgstr "もう一度確認"
+
+msgid "%1 could not be started."
+msgstr "%1 を起動できませんでした。"
+
+msgid "The hardware layer's tool sparky-stereo-pkcs11 is not installed (sparky-stereo-hardware 0.1.48 or newer)."
+msgstr "ハードウェアレイヤーのツール sparky-stereo-pkcs11 がインストールされていません (sparky-stereo-hardware 0.1.48 以降)。"
+
+msgid "What is connected could not be read: %1"
+msgstr "接続されているものを読み取れませんでした: %1"
+
+msgid "The change was not made: authentication was cancelled or refused."
+msgstr "変更されませんでした: 認証が取り消されたか、拒否されました。"
+
+msgid "The change was not made: %1"
+msgstr "変更されませんでした: %1"
+

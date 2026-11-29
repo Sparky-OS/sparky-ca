@@ -1,3 +1,18 @@
+sparky-ca (2.0.7) forky; urgency=medium
+
+  * A second System Settings page beside Certificates, Tokens and Smart Cards
+    (kcm_sparky_tokens, row 498): the readers and tokens connected, the
+    PKCS#11 libraries on this computer with their makers, which one
+    Automatic uses and why, and the person's choice (Automatic, a library,
+    or a library file), applied through polkit with the person's own
+    password (pkexec sparky-stereo-pkcs11 --set), with the slot list read
+    back; a token whose maker's closed library is missing is said with the
+    library, who offers it for Linux and its size. No PIN is asked for.
+    Depends on sparky-stereo-hardware (>= 0.1.48~), which detects, decides
+    and applies. Ten languages (domain kcm_sparky_tokens).
+
+ -- Daniel Ramos (Capitain Jack) <Capitain_Jack@yahoo.com>  Sun, 29 Nov 2026 08:00:00 +0000
+
 sparky-ca (2.0.6) forky; urgency=medium
 
   * Translate the two terminal menus and the certificate tooltip.
