@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: sparky-ca 2.0.7\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: Claude Opus 5.5 via Claude Code\n"
+
+msgid "Automatic uses %1 for the token %2."
+msgstr "Automatisch wird %1 für den Token %2 verwendet."
+
+msgid "Automatic uses OpenSC for the card in %1, which the edition's table does not know."
+msgstr "Automatisch wird OpenSC für die Karte in %1 verwendet, die die Tabelle der Edition nicht kennt."
+
+msgid "No token is connected: Automatic keeps %1, the library last used for a token."
+msgstr "Kein Token ist angeschlossen: Automatisch behält %1, die zuletzt für einen Token verwendete Bibliothek."
+
+msgid "Automatic uses OpenSC: a smart card reader is connected."
+msgstr "Automatisch wird OpenSC verwendet: Ein Chipkartenleser ist angeschlossen."
+
+msgid "Automatic uses SoftHSM: no reader or token is connected, and SoftHSM is installed."
+msgstr "Automatisch wird SoftHSM verwendet: Kein Leser und kein Token ist angeschlossen, und SoftHSM ist installiert."
+
+msgid "Nothing is used: no reader or token is connected, and SoftHSM is not installed."
+msgstr "Nichts wird verwendet: Kein Leser und kein Token ist angeschlossen, und SoftHSM ist nicht installiert."
+
+msgid "Nothing is used for the token %1: its library is not installed, and no other library is used in its place."
+msgstr "Für den Token %1 wird nichts verwendet: Seine Bibliothek ist nicht installiert, und keine andere wird an ihrer Stelle verwendet."
+
+msgid "Set by hand in /etc/default/pkcs11-daemon: %1. That setting wins; remove its PKCS11_LIB line to use the choices on this page."
+msgstr "Von Hand in /etc/default/pkcs11-daemon gesetzt: %1. Diese Einstellung hat Vorrang; entfernen Sie dort die Zeile PKCS11_LIB, um die Auswahl auf dieser Seite zu verwenden."
+
+msgid "PKCS11_LIB in /etc/default/pkcs11-daemon names %1, which is not on this computer, so nothing is used."
+msgstr "PKCS11_LIB in /etc/default/pkcs11-daemon nennt %1, die auf diesem Computer nicht vorhanden ist; daher wird nichts verwendet."
+
+msgid "Chosen on this page: %1."
+msgstr "Auf dieser Seite gewählt: %1."
+
+msgid "The library chosen on this page, %1, is not on this computer any more, so nothing is used in its place."
+msgstr "Die auf dieser Seite gewählte Bibliothek %1 ist nicht mehr auf diesem Computer; daher wird nichts an ihrer Stelle verwendet."
+
+msgid "The token %1 needs %2 by %3, which is not installed on this computer."
+msgstr "Der Token %1 braucht %2 von %3, das auf diesem Computer nicht installiert ist."
+
+msgid "%1 offers it for Linux (%2, %3 MB, for %4): %5"
+msgstr "%1 bietet es für Linux an (%2, %3 MB, für %4): %5"
+
+msgid "Its licence does not allow passing it on, so the edition cannot ship it or download it for you."
+msgstr "Seine Lizenz erlaubt keine Weitergabe; daher kann die Edition es weder ausliefern noch für Sie herunterladen."
+
+msgid "The edition does not ship or download makers' closed libraries."
+msgstr "Die Edition liefert keine geschlossenen Bibliotheken der Hersteller aus und lädt sie nicht herunter."
+
+msgid "Once it is installed, the token is used by itself."
+msgstr "Sobald es installiert ist, wird der Token von selbst verwendet."
+
+msgid "Slot %1, %2: no token"
+msgstr "Steckplatz %1, %2: kein Token"
+
+msgid "Slot %1, %2: token “%3” by %4"
+msgstr "Steckplatz %1, %2: Token „%3“ von %4"
+
+msgid "Slot %1, %2: token not recognized by this library"
+msgstr "Steckplatz %1, %2: Token wird von dieser Bibliothek nicht erkannt"
+
+msgid "Slot %1, %2: %3"
+msgstr "Steckplatz %1, %2: %3"
+
+msgid "Readers and tokens"
+msgstr "Leser und Token"
+
+msgid "The smart card service (pcscd) could not be read: %1"
+msgstr "Der Chipkartendienst (pcscd) konnte nicht gelesen werden: %1"
+
+msgid "No smart card reader or token is connected."
+msgstr "Kein Chipkartenleser und kein Token ist angeschlossen."
+
+msgid "Reader:"
+msgstr "Leser:"
+
+msgid "%1, a card answering %2"
+msgstr "%1, eine Karte mit der Antwort %2"
+
+msgid "%1, no card"
+msgstr "%1, keine Karte"
+
+msgid "Token:"
+msgstr "Token:"
+
+msgid "%1, used for ICP-Brasil certificates"
+msgstr "%1, für ICP-Brasil-Zertifikate verwendet"
+
+msgid "Library in use"
+msgstr "Verwendete Bibliothek"
+
+msgid "The token service (pkcs11-daemon) is not installed; the library reaches the programs that use p11-kit."
+msgstr "Der Token-Dienst (pkcs11-daemon) ist nicht installiert; die Bibliothek erreicht die Programme, die p11-kit verwenden."
+
+msgid "The token service (pkcs11-daemon) is running with %1."
+msgstr "Der Token-Dienst (pkcs11-daemon) läuft mit %1."
+
+msgid "The token service (pkcs11-daemon) is not running."
+msgstr "Der Token-Dienst (pkcs11-daemon) läuft nicht."
+
+msgid "p11-kit: %1 was changed by hand and is left as it is."
+msgstr "p11-kit: %1 wurde von Hand geändert und bleibt, wie es ist."
+
+msgid "p11-kit: registered by this page in %1."
+msgstr "p11-kit: von dieser Seite in %1 registriert."
+
+msgid "p11-kit: registered by its own package."
+msgstr "p11-kit: vom eigenen Paket registriert."
+
+msgid "Choose the library"
+msgstr "Bibliothek wählen"
+
+msgid "Automatic, from the tokens and readers connected"
+msgstr "Automatisch, anhand der angeschlossenen Token und Leser"
+
+msgid "%1, by %2 (%3)"
+msgstr "%1, von %2 (%3)"
+
+msgid "free"
+msgstr "frei"
+
+msgid "closed"
+msgstr "geschlossen"
+
+msgid "Another library file:"
+msgstr "Andere Bibliotheksdatei:"
+
+msgid "Absolute path of a PKCS#11 library"
+msgstr "Absoluter Pfad einer PKCS#11-Bibliothek"
+
+msgid "Apply"
+msgstr "Anwenden"
+
+msgid "Applying asks for your own password and restarts the token service; no PIN is asked for here."
+msgstr "Anwenden fragt nach Ihrem eigenen Passwort und startet den Token-Dienst neu; hier wird keine PIN abgefragt."
+
+msgid "Read back through the token service"
+msgstr "Über den Token-Dienst zurückgelesen"
+
+msgid "Read back from the library"
+msgstr "Aus der Bibliothek zurückgelesen"
+
+msgid "The slots could not be read: %1"
+msgstr "Die Steckplätze konnten nicht gelesen werden: %1"
+
+msgid "Libraries on this computer"
+msgstr "Bibliotheken auf diesem Computer"
+
+msgid "%1, by %2, registered with p11-kit"
+msgstr "%1, von %2, bei p11-kit registriert"
+
+msgid "%1, by %2"
+msgstr "%1, von %2"
+
+msgid "not installed (package %1, by %2)"
+msgstr "nicht installiert (Paket %1, von %2)"
+
+msgid "Look again"
+msgstr "Erneut nachsehen"
+
+msgid "%1 could not be started."
+msgstr "%1 konnte nicht gestartet werden."
+
+msgid "The hardware layer's tool sparky-stereo-pkcs11 is not installed (sparky-stereo-hardware 0.1.48 or newer)."
+msgstr "Das Werkzeug sparky-stereo-pkcs11 der Hardwareschicht ist nicht installiert (sparky-stereo-hardware 0.1.48 oder neuer)."
+
+msgid "What is connected could not be read: %1"
+msgstr "Was angeschlossen ist, konnte nicht gelesen werden: %1"
+
+msgid "The change was not made: authentication was cancelled or refused."
+msgstr "Die Änderung wurde nicht vorgenommen: Die Authentifizierung wurde abgebrochen oder verweigert."
+
+msgid "The change was not made: %1"
+msgstr "Die Änderung wurde nicht vorgenommen: %1"
+

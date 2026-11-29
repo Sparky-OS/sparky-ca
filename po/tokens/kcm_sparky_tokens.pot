@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: sparky-ca 2.0.7\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: Claude Opus 5.5 via Claude Code\n"
+
+msgid "Automatic uses %1 for the token %2."
+msgstr ""
+
+msgid "Automatic uses OpenSC for the card in %1, which the edition's table does not know."
+msgstr ""
+
+msgid "No token is connected: Automatic keeps %1, the library last used for a token."
+msgstr ""
+
+msgid "Automatic uses OpenSC: a smart card reader is connected."
+msgstr ""
+
+msgid "Automatic uses SoftHSM: no reader or token is connected, and SoftHSM is installed."
+msgstr ""
+
+msgid "Nothing is used: no reader or token is connected, and SoftHSM is not installed."
+msgstr ""
+
+msgid "Nothing is used for the token %1: its library is not installed, and no other library is used in its place."
+msgstr ""
+
+msgid "Set by hand in /etc/default/pkcs11-daemon: %1. That setting wins; remove its PKCS11_LIB line to use the choices on this page."
+msgstr ""
+
+msgid "PKCS11_LIB in /etc/default/pkcs11-daemon names %1, which is not on this computer, so nothing is used."
+msgstr ""
+
+msgid "Chosen on this page: %1."
+msgstr ""
+
+msgid "The library chosen on this page, %1, is not on this computer any more, so nothing is used in its place."
+msgstr ""
+
+msgid "The token %1 needs %2 by %3, which is not installed on this computer."
+msgstr ""
+
+msgid "%1 offers it for Linux (%2, %3 MB, for %4): %5"
+msgstr ""
+
+msgid "Its licence does not allow passing it on, so the edition cannot ship it or download it for you."
+msgstr ""
+
+msgid "The edition does not ship or download makers' closed libraries."
+msgstr ""
+
+msgid "Once it is installed, the token is used by itself."
+msgstr ""
+
+msgid "Slot %1, %2: no token"
+msgstr ""
+
+msgid "Slot %1, %2: token “%3” by %4"
+msgstr ""
+
+msgid "Slot %1, %2: token not recognized by this library"
+msgstr ""
+
+msgid "Slot %1, %2: %3"
+msgstr ""
+
+msgid "Readers and tokens"
+msgstr ""
+
+msgid "The smart card service (pcscd) could not be read: %1"
+msgstr ""
+
+msgid "No smart card reader or token is connected."
+msgstr ""
+
+msgid "Reader:"
+msgstr ""
+
+msgid "%1, a card answering %2"
+msgstr ""
+
+msgid "%1, no card"
+msgstr ""
+
+msgid "Token:"
+msgstr ""
+
+msgid "%1, used for ICP-Brasil certificates"
+msgstr ""
+
+msgid "Library in use"
+msgstr ""
+
+msgid "The token service (pkcs11-daemon) is not installed; the library reaches the programs that use p11-kit."
+msgstr ""
+
+msgid "The token service (pkcs11-daemon) is running with %1."
+msgstr ""
+
+msgid "The token service (pkcs11-daemon) is not running."
+msgstr ""
+
+msgid "p11-kit: %1 was changed by hand and is left as it is."
+msgstr ""
+
+msgid "p11-kit: registered by this page in %1."
+msgstr ""
+
+msgid "p11-kit: registered by its own package."
+msgstr ""
+
+msgid "Choose the library"
+msgstr ""
+
+msgid "Automatic, from the tokens and readers connected"
+msgstr ""
+
+msgid "%1, by %2 (%3)"
+msgstr ""
+
+msgid "free"
+msgstr ""
+
+msgid "closed"
+msgstr ""
+
+msgid "Another library file:"
+msgstr ""
+
+msgid "Absolute path of a PKCS#11 library"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Applying asks for your own password and restarts the token service; no PIN is asked for here."
+msgstr ""
+
+msgid "Read back through the token service"
+msgstr ""
+
+msgid "Read back from the library"
+msgstr ""
+
+msgid "The slots could not be read: %1"
+msgstr ""
+
+msgid "Libraries on this computer"
+msgstr ""
+
+msgid "%1, by %2, registered with p11-kit"
+msgstr ""
+
+msgid "%1, by %2"
+msgstr ""
+
+msgid "not installed (package %1, by %2)"
+msgstr ""
+
+msgid "Look again"
+msgstr ""
+
+msgid "%1 could not be started."
+msgstr ""
+
+msgid "The hardware layer's tool sparky-stereo-pkcs11 is not installed (sparky-stereo-hardware 0.1.48 or newer)."
+msgstr ""
+
+msgid "What is connected could not be read: %1"
+msgstr ""
+
+msgid "The change was not made: authentication was cancelled or refused."
+msgstr ""
+
+msgid "The change was not made: %1"
+msgstr ""
+

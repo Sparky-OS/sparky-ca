@@ -191,3 +191,10 @@ The separate ISC Ed521 provider follows Pedro F.
 Albanese's work.
 KDE/Qt, OpenSSL, NSS, ITI, Poppler/Okular, GnuPG, p11-kit and OpenSC supply the interfaces and data used here.
 Upstream contributions are prepared, not yet published.
+
+## Tokens and Smart Cards
+
+The second page, beside Certificates in System Settings' Security & Privacy, chooses the system's PKCS#11 library: the one pkcs11-daemon serves and the one p11-kit (and through Sparky CA's p11-kit registration, the browsers' NSS databases) reaches.
+It shows the readers and tokens connected, the libraries on the computer with their makers, which library Automatic uses and why, and the choice: Automatic, one of the libraries, or a library file.
+Detection, the token table (ICP-Brasil tokens first) and the rule are sparky-stereo-hardware's (`sparky-stereo-pkcs11 --list --json`, read as the person); a change is applied by `pkexec sparky-stereo-pkcs11 --set`, with the person's own authentication, and the answer carries the slot list read back through the token service or the library.
+A PKCS11_LIB written by hand in /etc/default/pkcs11-daemon wins and is shown as set by hand. No PIN is asked for, sent or kept.

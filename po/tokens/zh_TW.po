@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: sparky-ca 2.0.7\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Last-Translator: Claude Opus 5.5 via Claude Code\n"
+
+msgid "Automatic uses %1 for the token %2."
+msgstr "「自動」為權杖 %2 使用 %1。"
+
+msgid "Automatic uses OpenSC for the card in %1, which the edition's table does not know."
+msgstr "「自動」為 %1 中的卡片使用 OpenSC，本發行版的表格中沒有這張卡片。"
+
+msgid "No token is connected: Automatic keeps %1, the library last used for a token."
+msgstr "沒有連接權杖：「自動」繼續使用 %1，也就是上次用於權杖的程式庫。"
+
+msgid "Automatic uses OpenSC: a smart card reader is connected."
+msgstr "「自動」使用 OpenSC：已連接智慧卡讀卡機。"
+
+msgid "Automatic uses SoftHSM: no reader or token is connected, and SoftHSM is installed."
+msgstr "「自動」使用 SoftHSM：沒有連接讀卡機或權杖，且已安裝 SoftHSM。"
+
+msgid "Nothing is used: no reader or token is connected, and SoftHSM is not installed."
+msgstr "沒有使用任何程式庫：沒有連接讀卡機或權杖，也沒有安裝 SoftHSM。"
+
+msgid "Nothing is used for the token %1: its library is not installed, and no other library is used in its place."
+msgstr "權杖 %1 沒有使用任何程式庫：它的程式庫沒有安裝，也不會改用其他程式庫。"
+
+msgid "Set by hand in /etc/default/pkcs11-daemon: %1. That setting wins; remove its PKCS11_LIB line to use the choices on this page."
+msgstr "在 /etc/default/pkcs11-daemon 中手動設定：%1。此設定優先；如要使用本頁的選擇，請刪除那裡的 PKCS11_LIB 一行。"
+
+msgid "PKCS11_LIB in /etc/default/pkcs11-daemon names %1, which is not on this computer, so nothing is used."
+msgstr "/etc/default/pkcs11-daemon 中的 PKCS11_LIB 指向 %1，但這部電腦上沒有它，因此沒有使用任何程式庫。"
+
+msgid "Chosen on this page: %1."
+msgstr "在本頁選擇：%1。"
+
+msgid "The library chosen on this page, %1, is not on this computer any more, so nothing is used in its place."
+msgstr "在本頁選擇的程式庫 %1 已不在這部電腦上，因此不會改用其他程式庫。"
+
+msgid "The token %1 needs %2 by %3, which is not installed on this computer."
+msgstr "權杖 %1 需要 %2（%3），但這部電腦沒有安裝。"
+
+msgid "%1 offers it for Linux (%2, %3 MB, for %4): %5"
+msgstr "%1 提供 Linux 版本（%2，%3 MB，適用於 %4）：%5"
+
+msgid "Its licence does not allow passing it on, so the edition cannot ship it or download it for you."
+msgstr "它的授權不允許轉讓，因此本發行版無法隨附它，也無法替您下載。"
+
+msgid "The edition does not ship or download makers' closed libraries."
+msgstr "本發行版不隨附也不下載廠商的封閉程式庫。"
+
+msgid "Once it is installed, the token is used by itself."
+msgstr "安裝後，此權杖會自動使用。"
+
+msgid "Slot %1, %2: no token"
+msgstr "插槽 %1，%2：沒有權杖"
+
+msgid "Slot %1, %2: token “%3” by %4"
+msgstr "插槽 %1，%2：權杖「%3」（%4）"
+
+msgid "Slot %1, %2: token not recognized by this library"
+msgstr "插槽 %1，%2：此程式庫無法辨識該權杖"
+
+msgid "Slot %1, %2: %3"
+msgstr "插槽 %1，%2：%3"
+
+msgid "Readers and tokens"
+msgstr "讀卡機與權杖"
+
+msgid "The smart card service (pcscd) could not be read: %1"
+msgstr "無法讀取智慧卡服務（pcscd）：%1"
+
+msgid "No smart card reader or token is connected."
+msgstr "沒有連接智慧卡讀卡機或權杖。"
+
+msgid "Reader:"
+msgstr "讀卡機："
+
+msgid "%1, a card answering %2"
+msgstr "%1，一張回應為 %2 的卡片"
+
+msgid "%1, no card"
+msgstr "%1，沒有卡片"
+
+msgid "Token:"
+msgstr "權杖："
+
+msgid "%1, used for ICP-Brasil certificates"
+msgstr "%1，用於 ICP-Brasil 憑證"
+
+msgid "Library in use"
+msgstr "使用中的程式庫"
+
+msgid "The token service (pkcs11-daemon) is not installed; the library reaches the programs that use p11-kit."
+msgstr "權杖服務（pkcs11-daemon）沒有安裝；程式庫會提供給使用 p11-kit 的程式。"
+
+msgid "The token service (pkcs11-daemon) is running with %1."
+msgstr "權杖服務（pkcs11-daemon）正在以 %1 執行。"
+
+msgid "The token service (pkcs11-daemon) is not running."
+msgstr "權杖服務（pkcs11-daemon）沒有執行。"
+
+msgid "p11-kit: %1 was changed by hand and is left as it is."
+msgstr "p11-kit：%1 已被手動修改，保持原樣。"
+
+msgid "p11-kit: registered by this page in %1."
+msgstr "p11-kit：由本頁註冊於 %1。"
+
+msgid "p11-kit: registered by its own package."
+msgstr "p11-kit：由其自身的套件註冊。"
+
+msgid "Choose the library"
+msgstr "選擇程式庫"
+
+msgid "Automatic, from the tokens and readers connected"
+msgstr "自動，依已連接的權杖與讀卡機"
+
+msgid "%1, by %2 (%3)"
+msgstr "%1，%2 出品（%3）"
+
+msgid "free"
+msgstr "自由"
+
+msgid "closed"
+msgstr "封閉"
+
+msgid "Another library file:"
+msgstr "其他程式庫檔案："
+
+msgid "Absolute path of a PKCS#11 library"
+msgstr "PKCS#11 程式庫的絕對路徑"
+
+msgid "Apply"
+msgstr "套用"
+
+msgid "Applying asks for your own password and restarts the token service; no PIN is asked for here."
+msgstr "套用時會詢問您自己的密碼並重新啟動權杖服務；此處不會詢問 PIN。"
+
+msgid "Read back through the token service"
+msgstr "透過權杖服務讀回的結果"
+
+msgid "Read back from the library"
+msgstr "從程式庫讀回的結果"
+
+msgid "The slots could not be read: %1"
+msgstr "無法讀取插槽：%1"
+
+msgid "Libraries on this computer"
+msgstr "這部電腦上的程式庫"
+
+msgid "%1, by %2, registered with p11-kit"
+msgstr "%1，%2 出品，已在 p11-kit 中註冊"
+
+msgid "%1, by %2"
+msgstr "%1，%2 出品"
+
+msgid "not installed (package %1, by %2)"
+msgstr "未安裝（套件 %1，%2 出品）"
+
+msgid "Look again"
+msgstr "重新檢查"
+
+msgid "%1 could not be started."
+msgstr "無法啟動 %1。"
+
+msgid "The hardware layer's tool sparky-stereo-pkcs11 is not installed (sparky-stereo-hardware 0.1.48 or newer)."
+msgstr "未安裝硬體層的工具 sparky-stereo-pkcs11（sparky-stereo-hardware 0.1.48 或更新版本）。"
+
+msgid "What is connected could not be read: %1"
+msgstr "無法讀取已連接的裝置：%1"
+
+msgid "The change was not made: authentication was cancelled or refused."
+msgstr "沒有變更：驗證已取消或遭拒。"
+
+msgid "The change was not made: %1"
+msgstr "沒有變更：%1"
+
