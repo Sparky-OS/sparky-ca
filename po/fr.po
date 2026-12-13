@@ -1,6 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sparky-ca 2.0.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 21:27+0000\n"
 "PO-Revision-Date: 2026-11-20 16:01-0300\n"
 "Last-Translator: Sparky Stereo OS\n"
 "Language-Team: French\n"
@@ -76,6 +78,18 @@ msgid_plural "%1 certificates"
 msgstr[0] "Un certificat"
 msgstr[1] "%1 certificats"
 
+#: qml/CertificatePage.qml:121
+msgid ""
+"SHA-256: %1\n"
+"Issuer: %2\n"
+"Expires: %3\n"
+"%4"
+msgstr ""
+"SHA-256 : %1\n"
+"Émetteur : %2\n"
+"Expiration : %3\n"
+"%4"
+
 #: qml/CertificatePage.qml:127
 msgid "Open in Kleopatra"
 msgstr "Ouvrir dans Kleopatra"
@@ -89,8 +103,12 @@ msgid "Register Token Module…"
 msgstr "Enregistrer un module de jeton…"
 
 #: qml/CertificatePage.qml:134
-msgid "A3 PINs are not stored. Install vendor middleware locally through APTus when required."
-msgstr "Les codes PIN A3 ne sont pas conservés. Si nécessaire, installez le logiciel intermédiaire du fournisseur sur cet ordinateur via APTus."
+msgid ""
+"A3 PINs are not stored. Install vendor middleware locally through APTus when "
+"required."
+msgstr ""
+"Les codes PIN A3 ne sont pas conservés. Si nécessaire, installez le logiciel "
+"intermédiaire du fournisseur sur cet ordinateur via APTus."
 
 #: qml/CertificatePage.qml:138
 msgid "Within validity dates"
@@ -141,12 +159,19 @@ msgid "Close this browser before changing its NSS database."
 msgstr "Fermez ce navigateur avant de modifier sa base de données NSS."
 
 #: qml/CertificatePage.qml:157
-msgid "This changes system trust and requests administrator authorization. Expired and revoked catalogue entries are excluded."
-msgstr "Cette opération modifie la confiance du système et demande une autorisation d’administration. Les entrées expirées ou révoquées du catalogue sont exclues."
+msgid ""
+"This changes system trust and requests administrator authorization. Expired "
+"and revoked catalogue entries are excluded."
+msgstr ""
+"Cette opération modifie la confiance du système et demande une autorisation "
+"d’administration. Les entrées expirées ou révoquées du catalogue sont "
+"exclues."
 
 #: qml/CertificatePage.qml:158
 msgid "Choose Ed521 certificates when native chain verification is unavailable"
-msgstr "Choisir les certificats Ed521 lorsque le système ne peut pas vérifier leur chaîne"
+msgstr ""
+"Choisir les certificats Ed521 lorsque le système ne peut pas vérifier leur "
+"chaîne"
 
 #: qml/CertificatePage.qml:159 qml/CertificatePage.qml:175
 #: qml/CertificatePage.qml:212
@@ -166,16 +191,26 @@ msgid "Preview"
 msgstr "Prévisualiser"
 
 #: qml/CertificatePage.qml:174
-msgid "Okular can sign with a supported identity from this NSS directory. Browser TLS trust does not grant PDF certificate trust; that requires a separate S/MIME trust decision in NSS."
-msgstr "Okular peut signer avec une identité prise en charge dans ce dossier NSS. La confiance TLS du navigateur ne vaut pas pour les certificats PDF. Il faut approuver séparément leur usage S/MIME dans NSS."
+msgid ""
+"Okular can sign with a supported identity from this NSS directory. Browser "
+"TLS trust does not grant PDF certificate trust; that requires a separate S/"
+"MIME trust decision in NSS."
+msgstr ""
+"Okular peut signer avec une identité prise en charge dans ce dossier NSS. La "
+"confiance TLS du navigateur ne vaut pas pour les certificats PDF. Il faut "
+"approuver séparément leur usage S/MIME dans NSS."
 
 #: qml/CertificatePage.qml:176
 msgid "Save A1 and NSS passwords in KDE Wallet"
 msgstr "Enregistrer les mots de passe A1 et NSS dans le portefeuille de KDE"
 
 #: qml/CertificatePage.qml:177
-msgid "Close the browser before import. Private keys remain in its NSS database. A3 PINs are never saved here."
-msgstr "Fermez le navigateur avant l’importation. Les clés privées restent dans sa base de données NSS. Les codes PIN A3 ne sont jamais enregistrés ici."
+msgid ""
+"Close the browser before import. Private keys remain in its NSS database. A3 "
+"PINs are never saved here."
+msgstr ""
+"Fermez le navigateur avant l’importation. Les clés privées restent dans sa "
+"base de données NSS. Les codes PIN A3 ne sont jamais enregistrés ici."
 
 #: qml/CertificatePage.qml:179
 msgid "Import A1"
@@ -194,8 +229,17 @@ msgid "Kleopatra / GnuPG S/MIME"
 msgstr "Kleopatra / GnuPG S/MIME"
 
 #: qml/CertificatePage.qml:193
-msgid "Import the chosen group's certificates, with the chain up to their roots, into gpgsm so that Kleopatra and KMail see them. Nothing is trusted by importing. You decide about each root yourself, in Kleopatra or when gpgsm asks. Ed521 certificates are not imported because gpgsm cannot validate them."
-msgstr "Importez dans gpgsm les certificats du groupe choisi avec leur chaîne jusqu’aux racines, afin que Kleopatra et KMail puissent les voir. L’importation n’accorde aucune confiance aux certificats. Vous approuvez vous-même chaque certificat racine dans Kleopatra ou lorsque gpgsm vous le demande. Les certificats Ed521 sont exclus car gpgsm ne peut pas les valider."
+msgid ""
+"Import the chosen group's certificates, with the chain up to their roots, "
+"into gpgsm so that Kleopatra and KMail see them. Nothing is trusted by "
+"importing. You decide about each root yourself, in Kleopatra or when gpgsm "
+"asks. Ed521 certificates are not imported because gpgsm cannot validate them."
+msgstr ""
+"Importez dans gpgsm les certificats du groupe choisi avec leur chaîne "
+"jusqu’aux racines, afin que Kleopatra et KMail puissent les voir. "
+"L’importation n’accorde aucune confiance aux certificats. Vous approuvez "
+"vous-même chaque certificat racine dans Kleopatra ou lorsque gpgsm vous le "
+"demande. Les certificats Ed521 sont exclus car gpgsm ne peut pas les valider."
 
 #: qml/CertificatePage.qml:194
 msgid "Import Chosen Group"
@@ -218,8 +262,13 @@ msgid "Register a PKCS#11 module"
 msgstr "Enregistrer un module PKCS#11"
 
 #: qml/CertificatePage.qml:208
-msgid "Close the browser first. Choose the installed p11-kit proxy to expose configured token modules. Loading a module runs its code as your user."
-msgstr "Fermez d’abord le navigateur. Sélectionnez le proxy p11-kit installé pour accéder aux modules de jetons configurés. Le chargement d’un module exécute son code avec votre compte."
+msgid ""
+"Close the browser first. Choose the installed p11-kit proxy to expose "
+"configured token modules. Loading a module runs its code as your user."
+msgstr ""
+"Fermez d’abord le navigateur. Sélectionnez le proxy p11-kit installé pour "
+"accéder aux modules de jetons configurés. Le chargement d’un module exécute "
+"son code avec votre compte."
 
 #: qml/CertificatePage.qml:210
 msgid "Absolute path to p11-kit-proxy.so"
@@ -243,19 +292,37 @@ msgstr "Sparky CA"
 
 #: share/org.sparkylinux.sparkyca.metainfo.xml.in:7
 msgid "ICP-Brasil certificates, browser trust and personal certificates"
-msgstr "Certificats ICP-Brasil, confiance des navigateurs et certificats personnels"
+msgstr ""
+"Certificats ICP-Brasil, confiance des navigateurs et certificats personnels"
 
 #: share/org.sparkylinux.sparkyca.metainfo.xml.in:9
-msgid "Sparky CA installs the certificate authorities of Brazil's ICP-Brasil in the system, in Waterfox, Firefox and Chromium, and keeps the groups you chose current."
-msgstr "Sparky CA installe les autorités de certification ICP-Brasil du Brésil dans le système, dans Waterfox, Firefox et Chromium, et tient les groupes que vous avez choisis à jour."
+msgid ""
+"Sparky CA installs the certificate authorities of Brazil's ICP-Brasil in the "
+"system, in Waterfox, Firefox and Chromium, and keeps the groups you chose "
+"current."
+msgstr ""
+"Sparky CA installe les autorités de certification ICP-Brasil du Brésil dans "
+"le système, dans Waterfox, Firefox et Chromium, et tient les groupes que "
+"vous avez choisis à jour."
 
 #: share/org.sparkylinux.sparkyca.metainfo.xml.in:10
-msgid "It shows every certificate with its issuer, expiry and state, imports your A1 certificate, registers your A3 token, and works on a plain text console as well as on the desktop."
-msgstr "Il affiche chaque certificat avec son émetteur, son expiration et son état. Il importe votre certificat A1, enregistre votre jeton A3 et fonctionne en mode texte comme sur le bureau."
+msgid ""
+"It shows every certificate with its issuer, expiry and state, imports your "
+"A1 certificate, registers your A3 token, and works on a plain text console "
+"as well as on the desktop."
+msgstr ""
+"Il affiche chaque certificat avec son émetteur, son expiration et son état. "
+"Il importe votre certificat A1, enregistre votre jeton A3 et fonctionne en "
+"mode texte comme sur le bureau."
 
 #: share/org.sparkylinux.sparkyca.metainfo.xml.in:11
-msgid "Every download is checked against ITI's published hash and pinned roots, and certificates revoked by their authority are never installed."
-msgstr "Chaque téléchargement est contrôlé à l’aide de l’empreinte publiée par l’ITI et des certificats racine épinglés. Les certificats révoqués par leur autorité ne sont jamais installés."
+msgid ""
+"Every download is checked against ITI's published hash and pinned roots, and "
+"certificates revoked by their authority are never installed."
+msgstr ""
+"Chaque téléchargement est contrôlé à l’aide de l’empreinte publiée par l’ITI "
+"et des certificats racine épinglés. Les certificats révoqués par leur "
+"autorité ne sont jamais installés."
 
 #: share/sparky-ca.desktop.in:3
 msgid "PJeOffice CA Certificates Installer"
@@ -267,7 +334,9 @@ msgstr "Gestionnaire de certificats"
 
 #: share/sparky-ca.desktop.in:5
 msgid "Manage ICP-Brasil certificates, browser trust and personal certificates"
-msgstr "Gérer les certificats ICP-Brasil, la confiance des navigateurs et les certificats personnels"
+msgstr ""
+"Gérer les certificats ICP-Brasil, la confiance des navigateurs et les "
+"certificats personnels"
 
 #: share/sparky-ca.desktop.in:6
 msgid "certificate;ICP-Brasil;PJeOffice;CA;token;A1;A3;"
@@ -275,7 +344,9 @@ msgstr "certificat;ICP-Brasil;PJeOffice;CA;jeton;A1;A3;"
 
 #: src/cli/main.cpp:19
 msgid "Use a private password file with owner-only permissions."
-msgstr "Utilisez un fichier de mot de passe privé accessible uniquement à son propriétaire."
+msgstr ""
+"Utilisez un fichier de mot de passe privé accessible uniquement à son "
+"propriétaire."
 
 #: src/cli/main.cpp:25
 msgid "Expected one password in a private file."
@@ -307,7 +378,9 @@ msgstr "Les mises à jour du système nécessitent les droits de root."
 
 #: src/cli/main.cpp:99
 msgid "Manage Brazilian CA certificates and browser trust."
-msgstr "Gérer les autorités de certification brésiliennes et la confiance des navigateurs."
+msgstr ""
+"Gérer les autorités de certification brésiliennes et la confiance des "
+"navigateurs."
 
 #: src/cli/main.cpp:103
 msgid "Package data directory."
@@ -323,11 +396,17 @@ msgstr "Dossier des certificats du système."
 
 #: src/cli/main.cpp:106
 msgid "Derived system bundle; redirects the updater for isolated tests."
-msgstr "Ensemble dérivé de certificats du système, pour rediriger les mises à jour lors de tests isolés."
+msgstr ""
+"Ensemble dérivé de certificats du système, pour rediriger les mises à jour "
+"lors de tests isolés."
 
 #: src/cli/main.cpp:107
-msgid "Operate on this NSS database instead of the system store. Close its browser first."
-msgstr "Utiliser cette base de données NSS à la place du magasin du système. Fermez d’abord le navigateur qui l’utilise."
+msgid ""
+"Operate on this NSS database instead of the system store. Close its browser "
+"first."
+msgstr ""
+"Utiliser cette base de données NSS à la place du magasin du système. Fermez "
+"d’abord le navigateur qui l’utilise."
 
 #: src/cli/main.cpp:108
 msgid "Read the PKCS#12 passphrase from this private file."
@@ -342,8 +421,12 @@ msgid "GnuPG certificate directory."
 msgstr "Dossier des certificats de GnuPG."
 
 #: src/cli/main.cpp:111
-msgid "Choose E-521 certificates despite unavailable Linux chain verification; requires programs with their own E-521 code."
-msgstr "Choisir les certificats E-521 même si Linux ne peut pas vérifier la chaîne, ce qui nécessite des programmes qui implémentent eux-mêmes E-521."
+msgid ""
+"Choose E-521 certificates despite unavailable Linux chain verification; "
+"requires programs with their own E-521 code."
+msgstr ""
+"Choisir les certificats E-521 même si Linux ne peut pas vérifier la chaîne, "
+"ce qui nécessite des programmes qui implémentent eux-mêmes E-521."
 
 #: src/cli/main.cpp:112
 msgid "TLS trust root for an isolated HTTPS fixture."
@@ -351,7 +434,8 @@ msgstr "Certificat racine TLS pour un test HTTPS isolé."
 
 #: src/cli/main.cpp:113
 msgid "Missing TLS issuer, verified against the TLS trust roots."
-msgstr "Émetteur TLS manquant, vérifié auprès des certificats racine TLS approuvés."
+msgstr ""
+"Émetteur TLS manquant, vérifié auprès des certificats racine TLS approuvés."
 
 #: src/cli/main.cpp:114
 msgid "HTTPS bundle URL."
@@ -374,12 +458,19 @@ msgid "Write refreshed catalogue here."
 msgstr "Écrire le catalogue actualisé ici."
 
 #: src/cli/main.cpp:119
-msgid "Keep the downloaded bundle and its SHA-512 here, as received, so a failed refresh can be examined."
-msgstr "Conserver ici l’archive téléchargée et son empreinte SHA-512 telles qu’elles ont été reçues, pour examiner un échec d’actualisation."
+msgid ""
+"Keep the downloaded bundle and its SHA-512 here, as received, so a failed "
+"refresh can be examined."
+msgstr ""
+"Conserver ici l’archive téléchargée et son empreinte SHA-512 telles qu’elles "
+"ont été reçues, pour examiner un échec d’actualisation."
 
 #: src/cli/main.cpp:120
-msgid "Machine state: refreshed catalogue, revocation answers and update status."
-msgstr "État de l’ordinateur : catalogue actualisé, réponses de révocation et état des mises à jour."
+msgid ""
+"Machine state: refreshed catalogue, revocation answers and update status."
+msgstr ""
+"État de l’ordinateur : catalogue actualisé, réponses de révocation et état "
+"des mises à jour."
 
 #: src/cli/main.cpp:121
 msgid "Folder holding the switch for automatic updates."
@@ -387,7 +478,8 @@ msgstr "Dossier contenant le réglage des mises à jour automatiques."
 
 #: src/cli/main.cpp:122
 msgid "Home folder whose browser databases are updated."
-msgstr "Dossier personnel dont les bases des navigateurs doivent être mises à jour."
+msgstr ""
+"Dossier personnel dont les bases des navigateurs doivent être mises à jour."
 
 #: src/cli/main.cpp:123
 msgid "Automatic update scope: system or user."
@@ -402,8 +494,58 @@ msgid "Do not use the Internet in an automatic update."
 msgstr "Effectuer la mise à jour automatique sans utiliser Internet."
 
 #: src/cli/main.cpp:127
-msgid "list [installed], groups, install <group>, remove <group|all>, update, auto <status|enable|disable|run>, status, profiles, preview <file>, import <file>, tokens, register-token <module>, unregister-token, gpgsm-import <group>, gpgsm-remove <group|all>, gpgsm-status, gpgsm-confirm"
-msgstr "list [installed], groups, install <group>, remove <group|all>, update, auto <status|enable|disable|run>, status, profiles, preview <file>, import <file>, tokens, register-token <module>, unregister-token, gpgsm-import <group>, gpgsm-remove <group|all>, gpgsm-status, gpgsm-confirm"
+msgid ""
+"list [installed], groups, install <group>, remove <group|all>, update, auto "
+"<status|enable|disable|run>, status, profiles, preview <file>, import "
+"<file>, tokens, register-token <module>, unregister-token, gpgsm-import "
+"<group>, gpgsm-remove <group|all>, gpgsm-status, gpgsm-confirm"
+msgstr ""
+"list [installed], groups, install <group>, remove <group|all>, update, auto "
+"<status|enable|disable|run>, status, profiles, preview <file>, import "
+"<file>, tokens, register-token <module>, unregister-token, gpgsm-import "
+"<group>, gpgsm-remove <group|all>, gpgsm-status, gpgsm-confirm"
+
+#: src/cli/main.cpp:146
+msgid ""
+"1. List catalogue\n"
+"2. List installed certificates\n"
+"3. Install group\n"
+"4. Remove group\n"
+"5. Status\n"
+"6. Import group into gpgsm (Kleopatra)\n"
+"7. Remove what was imported into gpgsm\n"
+"8. Confirm an imported root\n"
+"0. Exit\n"
+"Choice: "
+msgstr ""
+"1. Afficher le catalogue\n"
+"2. Afficher les certificats installés\n"
+"3. Installer un groupe\n"
+"4. Retirer un groupe\n"
+"5. État\n"
+"6. Importer un groupe dans gpgsm (Kleopatra)\n"
+"7. Retirer les éléments importés dans gpgsm\n"
+"8. Confirmer un certificat racine importé\n"
+"0. Quitter\n"
+"Choix : "
+
+#: src/cli/main.cpp:147
+msgid ""
+"1. List catalogue\n"
+"2. List installed certificates\n"
+"3. Install group\n"
+"4. Remove group\n"
+"5. Status\n"
+"0. Exit\n"
+"Choice: "
+msgstr ""
+"1. Afficher le catalogue\n"
+"2. Afficher les certificats installés\n"
+"3. Installer un groupe\n"
+"4. Retirer un groupe\n"
+"5. État\n"
+"0. Quitter\n"
+"Choix : "
 
 #: src/cli/main.cpp:153
 msgid "Group: "
@@ -414,12 +556,18 @@ msgid "Specify one group."
 msgstr "Indiquez un seul groupe."
 
 #: src/cli/main.cpp:181
-msgid "NSS installations exclude Ed521 and Ed448 entries because NSS cannot import their key types."
-msgstr "Les installations dans NSS excluent Ed521 et Ed448, car NSS ne sait pas importer ces types de clés."
+msgid ""
+"NSS installations exclude Ed521 and Ed448 entries because NSS cannot import "
+"their key types."
+msgstr ""
+"Les installations dans NSS excluent Ed521 et Ed448, car NSS ne sait pas "
+"importer ces types de clés."
 
 #: src/cli/main.cpp:185
 msgid "E-521 entries are skipped. Use --allow-e521 to choose them explicitly."
-msgstr "Les entrées E-521 sont ignorées. Utilisez --allow-e521 pour les choisir explicitement."
+msgstr ""
+"Les entrées E-521 sont ignorées. Utilisez --allow-e521 pour les choisir "
+"explicitement."
 
 #: src/cli/main.cpp:192
 msgid "Certificate store updated."
@@ -450,12 +598,20 @@ msgid "Specify one root group."
 msgstr "Indiquez un seul groupe racine."
 
 #: src/cli/main.cpp:222 src/desktop/manager.cpp:347
-msgid "Trust entries that version 2.0.0 added to gpgsm without asking were removed."
-msgstr "Les entrées de confiance que la version 2.0.0 avait ajoutées à gpgsm sans vous consulter ont été supprimées."
+msgid ""
+"Trust entries that version 2.0.0 added to gpgsm without asking were removed."
+msgstr ""
+"Les entrées de confiance que la version 2.0.0 avait ajoutées à gpgsm sans "
+"vous consulter ont été supprimées."
 
 #: src/cli/main.cpp:223
-msgid "Imported certificates are not trusted yet. Run gpgsm-confirm, or use Kleopatra's Trust Root Certificate, to decide."
-msgstr "Les certificats importés sont en attente de votre approbation. Pour décider, lancez gpgsm-confirm ou utilisez l’option d’approbation du certificat racine de Kleopatra."
+msgid ""
+"Imported certificates are not trusted yet. Run gpgsm-confirm, or use "
+"Kleopatra's Trust Root Certificate, to decide."
+msgstr ""
+"Les certificats importés sont en attente de votre approbation. Pour décider, "
+"lancez gpgsm-confirm ou utilisez l’option d’approbation du certificat racine "
+"de Kleopatra."
 
 #: src/cli/main.cpp:228 src/desktop/manager.cpp:364
 msgid "No imported root is waiting for your confirmation."
@@ -471,7 +627,9 @@ msgstr "Indiquez une base de données NSS."
 
 #: src/cli/main.cpp:241
 msgid "Personal certificate import requires --nss and one PKCS#12 file."
-msgstr "L’importation d’un certificat personnel nécessite --nss et un fichier PKCS#12."
+msgstr ""
+"L’importation d’un certificat personnel nécessite --nss et un fichier "
+"PKCS#12."
 
 #: src/cli/main.cpp:250
 msgid "Personal certificate import failed."
@@ -490,8 +648,12 @@ msgid "Cannot create the configuration folder."
 msgstr "Impossible de créer le dossier de configuration."
 
 #: src/core/automation.cpp:89
-msgid "Automatic certificate updates are turned off. Remove this file or run: sparky-ca auto enable\n"
-msgstr "Les mises à jour automatiques des certificats sont désactivées. Supprimez ce fichier ou lancez : sparky-ca auto enable\n"
+msgid ""
+"Automatic certificate updates are turned off. Remove this file or run: "
+"sparky-ca auto enable\n"
+msgstr ""
+"Les mises à jour automatiques des certificats sont désactivées. Supprimez ce "
+"fichier ou lancez : sparky-ca auto enable\n"
 
 #: src/core/automation.cpp:98 src/core/automation.cpp:144
 msgid "Cannot create the state folder."
@@ -527,9 +689,14 @@ msgstr "%1 : retrait de %2 (%3)"
 
 #: src/core/automation.cpp:128
 msgid "%2: one new E-521 certificate needs your choice and was not installed."
-msgid_plural "%2: %1 new E-521 certificates need your choice and were not installed."
-msgstr[0] "%2 : un nouveau certificat E-521 attend votre décision et n’a pas été installé."
-msgstr[1] "%2 : %1 nouveaux certificats E-521 attendent votre décision et n’ont pas été installés."
+msgid_plural ""
+"%2: %1 new E-521 certificates need your choice and were not installed."
+msgstr[0] ""
+"%2 : un nouveau certificat E-521 attend votre décision et n’a pas été "
+"installé."
+msgstr[1] ""
+"%2 : %1 nouveaux certificats E-521 attendent votre décision et n’ont pas été "
+"installés."
 
 #: src/core/automation.cpp:129
 msgid "%1: %2"
@@ -548,12 +715,16 @@ msgid "The catalogue has not been refreshed for %1 days."
 msgstr "Le catalogue n’a pas été actualisé depuis %1 jours."
 
 #: src/core/automation.cpp:186
-msgid "The catalogue has never been refreshed from the Internet on this machine."
-msgstr "Le catalogue n’a jamais été actualisé depuis Internet sur cet ordinateur."
+msgid ""
+"The catalogue has never been refreshed from the Internet on this machine."
+msgstr ""
+"Le catalogue n’a jamais été actualisé depuis Internet sur cet ordinateur."
 
 #: src/core/automation.cpp:209
 msgid "%1 is in use by a browser; it will be updated on a later run."
-msgstr "Un navigateur utilise %1. La mise à jour se fera lors d’un prochain lancement."
+msgstr ""
+"Un navigateur utilise %1. La mise à jour se fera lors d’un prochain "
+"lancement."
 
 #: src/core/catalogue.cpp:20
 msgid "Invalid catalogue JSON."
@@ -572,8 +743,15 @@ msgid "No pinned roots."
 msgstr "Aucun certificat racine épinglé."
 
 #: src/core/catalogue.cpp:62
-msgid "Chain signature not verifiable on Linux (E-521). Linux's crypto libraries cannot use E-521 yet; these certificates help only programs that carry their own E-521 code."
-msgstr "Impossible de vérifier la signature de la chaîne sous Linux (E-521). Les bibliothèques de cryptographie de Linux ne prennent pas encore E-521 en charge. Ces certificats ne servent qu’aux programmes qui implémentent eux-mêmes E-521."
+msgid ""
+"Chain signature not verifiable on Linux (E-521). Linux's crypto libraries "
+"cannot use E-521 yet; these certificates help only programs that carry their "
+"own E-521 code."
+msgstr ""
+"Impossible de vérifier la signature de la chaîne sous Linux (E-521). Les "
+"bibliothèques de cryptographie de Linux ne prennent pas encore E-521 en "
+"charge. Ces certificats ne servent qu’aux programmes qui implémentent eux-"
+"mêmes E-521."
 
 #: src/core/catalogue.cpp:76
 msgid "Root is not pinned: %1"
@@ -589,7 +767,9 @@ msgstr "Le certificat racine est expiré, révoqué ou n’est pas encore valide
 
 #: src/core/catalogue.cpp:83
 msgid "E-521 certificate lacks authenticated bundle integrity evidence."
-msgstr "Le certificat E-521 ne dispose pas d’une preuve authentifiée d’intégrité de l’archive."
+msgstr ""
+"Le certificat E-521 ne dispose pas d’une preuve authentifiée d’intégrité de "
+"l’archive."
 
 #: src/core/catalogue.cpp:85
 msgid "E-521 root is not currently valid."
@@ -691,25 +871,42 @@ msgstr "Impossible de calculer l’empreinte du certificat."
 msgid "Invalid certificate expiry."
 msgstr "Date d’expiration du certificat non valide."
 
-#: src/core/download.cpp:18
+#: src/core/download.cpp:20
 msgid "Downloads require HTTPS."
 msgstr "Les téléchargements nécessitent HTTPS."
 
-#: src/core/download.cpp:24
+#: src/core/download.cpp:26
 msgid "Cannot parse TLS issuer chain."
 msgstr "Impossible de lire la chaîne des émetteurs TLS."
 
-#: src/core/download.cpp:43
+#: src/core/download.cpp:45
 msgid "TLS issuer does not chain to a trusted root."
-msgstr "La chaîne de l’émetteur TLS n’aboutit pas à un certificat racine approuvé."
+msgstr ""
+"La chaîne de l’émetteur TLS n’aboutit pas à un certificat racine approuvé."
 
-#: src/core/download.cpp:66
+#: src/core/download.cpp:78
 msgid "Download exceeds its size limit."
 msgstr "Le téléchargement dépasse la taille maximale autorisée."
 
-#: src/core/download.cpp:68
+#: src/core/download.cpp:84
+msgid "HTTP %1, a redirect to %2"
+msgstr "HTTP %1, une redirection vers %2"
+
+#: src/core/download.cpp:94 src/core/download.cpp:115
 msgid "HTTPS download failed: %1"
 msgstr "Échec du téléchargement HTTPS : %1"
+
+#: src/core/download.cpp:99
+msgid "%1 answered %2"
+msgstr "%1 a répondu %2"
+
+#: src/core/download.cpp:109
+msgid "%1; its address %2 served %3."
+msgstr "%1 ; son adresse %2 a fourni %3."
+
+#: src/core/download.cpp:112
+msgid "its address %1 answered %2"
+msgstr "son adresse %1 a répondu %2"
 
 #: src/core/personal.cpp:25
 msgid "Cannot encode certificate."
@@ -740,8 +937,11 @@ msgid "Cannot create NSS database directory."
 msgstr "Impossible de créer le dossier de la base de données NSS."
 
 #: src/core/personal.cpp:133
-msgid "Expected a PKCS#12 identity with its matching private key and passphrase."
-msgstr "Une identité PKCS#12, avec sa clé privée correspondante et sa phrase secrète, est attendue."
+msgid ""
+"Expected a PKCS#12 identity with its matching private key and passphrase."
+msgstr ""
+"Une identité PKCS#12, avec sa clé privée correspondante et sa phrase "
+"secrète, est attendue."
 
 #: src/core/personal.cpp:138
 msgid "Cannot create a private import file."
@@ -758,7 +958,8 @@ msgstr "Choisissez un module PKCS#11 installé."
 
 #: src/core/personal.cpp:158
 msgid "The token module is already registered. Inspect it before changing it."
-msgstr "Le module de jeton est déjà enregistré. Inspectez-le avant de le modifier."
+msgstr ""
+"Le module de jeton est déjà enregistré. Inspectez-le avant de le modifier."
 
 #: src/core/personal.cpp:162
 msgid "An earlier token module record still exists."
@@ -774,7 +975,9 @@ msgstr "Impossible de supprimer l’entrée du module de jeton."
 
 #: src/core/personal.cpp:197 src/core/personal.cpp:200
 msgid "No token slots detected. Check the reader and installed middleware."
-msgstr "Aucun emplacement de jeton détecté. Vérifiez le lecteur et le logiciel intermédiaire installé."
+msgstr ""
+"Aucun emplacement de jeton détecté. Vérifiez le lecteur et le logiciel "
+"intermédiaire installé."
 
 #: src/core/personal.cpp:224
 msgid "Invalid GnuPG import record."
@@ -875,7 +1078,9 @@ msgstr "Impossible de créer la configuration de l’outil de mise à jour."
 
 #: src/core/stores.cpp:86 src/core/stores.cpp:169
 msgid "System changes require root. Run sparky-ca through sudo or pkexec."
-msgstr "Les modifications du système nécessitent les droits de root. Lancez sparky-ca via sudo ou pkexec."
+msgstr ""
+"Les modifications du système nécessitent les droits de root. Lancez sparky-"
+"ca via sudo ou pkexec."
 
 #: src/core/stores.cpp:89
 msgid "Cannot create store directory."
@@ -891,7 +1096,8 @@ msgstr "Les octets d’un certificat géré par Sparky CA ont changé."
 
 #: src/core/stores.cpp:128
 msgid "Unowned certificate filename already exists."
-msgstr "Un fichier de certificat du même nom, non géré par Sparky CA, existe déjà."
+msgstr ""
+"Un fichier de certificat du même nom, non géré par Sparky CA, existe déjà."
 
 #: src/core/stores.cpp:148
 msgid "Unowned NSS nickname already exists."
@@ -907,7 +1113,9 @@ msgstr "Les octets du certificat existant ont changé."
 
 #: src/core/stores.cpp:209
 msgid "Existing NSS trust settings changed outside this application."
-msgstr "Les réglages de confiance NSS existants ont été modifiés en dehors de cette application."
+msgstr ""
+"Les réglages de confiance NSS existants ont été modifiés en dehors de cette "
+"application."
 
 #: src/core/stores.cpp:220
 msgid "Invalid owned certificate fingerprint."
@@ -980,15 +1188,20 @@ msgstr "Fichier de certificat local à prévisualiser."
 
 #: src/desktop/manager.cpp:78
 msgid "No automatic update has run on this computer yet."
-msgstr "Aucune mise à jour automatique n’a encore été exécutée sur cet ordinateur."
+msgstr ""
+"Aucune mise à jour automatique n’a encore été exécutée sur cet ordinateur."
 
 #: src/desktop/manager.cpp:83
 msgid "Last automatic update: %1. Everything is current."
 msgstr "Dernière mise à jour automatique : %1. Tout est à jour."
 
 #: src/desktop/manager.cpp:84
-msgid "Last automatic update: %1. It needs your attention: see the system journal or run sparky-ca auto status."
-msgstr "Dernière mise à jour automatique : %1. Une intervention est nécessaire. Consultez le journal système ou lancez sparky-ca auto status."
+msgid ""
+"Last automatic update: %1. It needs your attention: see the system journal "
+"or run sparky-ca auto status."
+msgstr ""
+"Dernière mise à jour automatique : %1. Une intervention est nécessaire. "
+"Consultez le journal système ou lancez sparky-ca auto status."
 
 #: src/desktop/manager.cpp:114
 msgid "Automatic certificate updates are off."
@@ -996,73 +1209,120 @@ msgstr "Les mises à jour automatiques des certificats sont désactivées."
 
 #: src/desktop/manager.cpp:114
 msgid "Your chosen certificate groups will be kept current automatically."
-msgstr "Les groupes de certificats que vous avez choisis seront tenus à jour automatiquement."
+msgstr ""
+"Les groupes de certificats que vous avez choisis seront tenus à jour "
+"automatiquement."
 
 #: src/desktop/manager.cpp:130
 msgid "Choose an existing browser profile."
 msgstr "Choisissez un profil de navigateur existant."
 
 #: src/desktop/manager.cpp:150
-msgid "Ed448 validates through OpenSSL. NSS cannot import this key type, so browser installations exclude it."
-msgstr "OpenSSL valide Ed448. NSS ne sait pas importer ce type de clé, qui est donc exclu des installations dans les navigateurs."
+msgid ""
+"Ed448 validates through OpenSSL. NSS cannot import this key type, so browser "
+"installations exclude it."
+msgstr ""
+"OpenSSL valide Ed448. NSS ne sait pas importer ce type de clé, qui est donc "
+"exclu des installations dans les navigateurs."
 
 #: src/desktop/manager.cpp:233
 msgid "System certificate store updated. Restart applications to reload trust."
-msgstr "Le magasin de certificats du système a été mis à jour. Redémarrez les applications pour recharger les réglages de confiance."
+msgstr ""
+"Le magasin de certificats du système a été mis à jour. Redémarrez les "
+"applications pour recharger les réglages de confiance."
 
 #: src/desktop/manager.cpp:249
-msgid "Browser certificate store updated. Ed521 and Ed448 entries stay listed but are excluded because NSS does not support their key types."
-msgstr "Le magasin de certificats du navigateur a été mis à jour. Les entrées Ed521 et Ed448 restent affichées mais ne sont pas installées, car NSS ne prend pas en charge leurs types de clés."
+msgid ""
+"Browser certificate store updated. Ed521 and Ed448 entries stay listed but "
+"are excluded because NSS does not support their key types."
+msgstr ""
+"Le magasin de certificats du navigateur a été mis à jour. Les entrées Ed521 "
+"et Ed448 restent affichées mais ne sont pas installées, car NSS ne prend pas "
+"en charge leurs types de clés."
 
 #: src/desktop/manager.cpp:261
 msgid "Preview does not establish trust. Revocation status is unknown."
-msgstr "L’aperçu n’accorde aucune confiance au certificat. L’état de révocation est inconnu."
+msgstr ""
+"L’aperçu n’accorde aucune confiance au certificat. L’état de révocation est "
+"inconnu."
 
 #: src/desktop/manager.cpp:274
 msgid "Choose a local PKCS#12 file and browser profile."
 msgstr "Choisissez un fichier PKCS#12 local et un profil de navigateur."
 
 #: src/desktop/manager.cpp:282
-msgid "Personal certificate imported. Choose this NSS directory in Okular's PDF certificate settings."
-msgstr "Le certificat personnel a été importé. Choisissez ce dossier NSS dans les réglages des certificats PDF d’Okular."
+msgid ""
+"Personal certificate imported. Choose this NSS directory in Okular's PDF "
+"certificate settings."
+msgstr ""
+"Le certificat personnel a été importé. Choisissez ce dossier NSS dans les "
+"réglages des certificats PDF d’Okular."
 
 #: src/desktop/manager.cpp:303
 msgid "Saved certificate passwords removed."
 msgstr "Les mots de passe de certificats enregistrés ont été supprimés."
 
 #: src/desktop/manager.cpp:313
-msgid "A3 PINs are not saved. Token retry limits and authentication policy apply. SafeSign or SafeNet middleware, when required, is installed on your machine through APTus."
-msgstr "Les codes PIN A3 ne sont pas conservés. Les limites de tentatives et la politique d’authentification du jeton s’appliquent. Si nécessaire, installez le logiciel intermédiaire SafeSign ou SafeNet sur cet ordinateur via APTus."
+msgid ""
+"A3 PINs are not saved. Token retry limits and authentication policy apply. "
+"SafeSign or SafeNet middleware, when required, is installed on your machine "
+"through APTus."
+msgstr ""
+"Les codes PIN A3 ne sont pas conservés. Les limites de tentatives et la "
+"politique d’authentification du jeton s’appliquent. Si nécessaire, installez "
+"le logiciel intermédiaire SafeSign ou SafeNet sur cet ordinateur via APTus."
 
 #: src/desktop/manager.cpp:323
 msgid "PKCS#11 module registered for this browser profile."
 msgstr "Le module PKCS#11 a été enregistré pour ce profil de navigateur."
 
 #: src/desktop/manager.cpp:346
-msgid "Certificates imported for Kleopatra. They are not trusted until you confirm each root in Kleopatra or in gpgsm. Ed521 entries stay listed but are not imported because gpgsm cannot validate them."
-msgstr "Les certificats ont été importés pour Kleopatra. Ils restent non approuvés jusqu’à ce que vous confirmiez chaque racine dans Kleopatra ou dans gpgsm. Les entrées Ed521 restent affichées mais ne sont pas importées, car gpgsm ne peut pas les valider."
+msgid ""
+"Certificates imported for Kleopatra. They are not trusted until you confirm "
+"each root in Kleopatra or in gpgsm. Ed521 entries stay listed but are not "
+"imported because gpgsm cannot validate them."
+msgstr ""
+"Les certificats ont été importés pour Kleopatra. Ils restent non approuvés "
+"jusqu’à ce que vous confirmiez chaque racine dans Kleopatra ou dans gpgsm. "
+"Les entrées Ed521 restent affichées mais ne sont pas importées, car gpgsm ne "
+"peut pas les valider."
 
 #: src/desktop/manager.cpp:355
-msgid "Certificates that Sparky CA imported into gpgsm were removed. Trust you confirmed yourself stays in gpgsm's trust list until you remove it in Kleopatra."
-msgstr "Les certificats importés dans gpgsm par Sparky CA ont été supprimés. Les certificats auxquels vous avez vous-même accordé votre confiance restent dans la liste de confiance de gpgsm jusqu’à leur suppression dans Kleopatra."
+msgid ""
+"Certificates that Sparky CA imported into gpgsm were removed. Trust you "
+"confirmed yourself stays in gpgsm's trust list until you remove it in "
+"Kleopatra."
+msgstr ""
+"Les certificats importés dans gpgsm par Sparky CA ont été supprimés. Les "
+"certificats auxquels vous avez vous-même accordé votre confiance restent "
+"dans la liste de confiance de gpgsm jusqu’à leur suppression dans Kleopatra."
 
 #: src/desktop/manager.cpp:372
-msgid "gpgsm asked about each imported root. Your answers are in its trust list."
-msgstr "gpgsm vous a demandé de décider pour chaque certificat racine importé. Vos décisions figurent dans sa liste de confiance."
+msgid ""
+"gpgsm asked about each imported root. Your answers are in its trust list."
+msgstr ""
+"gpgsm vous a demandé de décider pour chaque certificat racine importé. Vos "
+"décisions figurent dans sa liste de confiance."
 
 #: src/desktop/manager.cpp:378
 msgid "Kleopatra is not installed."
 msgstr "Kleopatra n’est pas installé."
 
 #: src/desktop/manager.cpp:390
-msgid "Our PKCS#11 module registration was removed. Token certificates remain on the token."
-msgstr "L’enregistrement du module PKCS#11 par Sparky CA a été supprimé. Les certificats restent sur le jeton."
+msgid ""
+"Our PKCS#11 module registration was removed. Token certificates remain on "
+"the token."
+msgstr ""
+"L’enregistrement du module PKCS#11 par Sparky CA a été supprimé. Les "
+"certificats restent sur le jeton."
 
 #: src/desktop/manager.cpp:403
 msgid "One listed certificate expires within 30 days or has expired."
 msgid_plural "%1 listed certificates expire within 30 days or have expired."
-msgstr[0] "Un certificat de la liste expire dans les 30 jours ou a déjà expiré."
-msgstr[1] "%1 certificats de la liste expirent dans les 30 jours ou ont déjà expiré."
+msgstr[0] ""
+"Un certificat de la liste expire dans les 30 jours ou a déjà expiré."
+msgstr[1] ""
+"%1 certificats de la liste expirent dans les 30 jours ou ont déjà expiré."
 
 #: src/desktop/notify.cpp:30
 msgid "Machine state folder."
@@ -1074,7 +1334,9 @@ msgstr "Dossier personnel contenant l’état de l’utilisateur."
 
 #: src/desktop/wallet.cpp:20
 msgid "Cannot open KDE Wallet. Passwords were not saved."
-msgstr "Impossible d’ouvrir le portefeuille de KDE. Les mots de passe n’ont pas été enregistrés."
+msgstr ""
+"Impossible d’ouvrir le portefeuille de KDE. Les mots de passe n’ont pas été "
+"enregistrés."
 
 #: src/desktop/wallet.cpp:23
 msgid "Cannot create the certificate wallet folder."
@@ -1082,15 +1344,20 @@ msgstr "Impossible de créer le dossier des certificats dans le portefeuille."
 
 #: src/desktop/wallet.cpp:27
 msgid "Cannot select the certificate wallet folder."
-msgstr "Impossible de sélectionner le dossier des certificats dans le portefeuille."
+msgstr ""
+"Impossible de sélectionner le dossier des certificats dans le portefeuille."
 
 #: src/desktop/wallet.cpp:34
 msgid "Cannot save certificate passwords in KDE Wallet."
-msgstr "Impossible d’enregistrer les mots de passe des certificats dans le portefeuille de KDE."
+msgstr ""
+"Impossible d’enregistrer les mots de passe des certificats dans le "
+"portefeuille de KDE."
 
 #: src/desktop/wallet.cpp:49
 msgid "Cannot read certificate passwords from KDE Wallet."
-msgstr "Impossible de lire les mots de passe des certificats depuis le portefeuille de KDE."
+msgstr ""
+"Impossible de lire les mots de passe des certificats depuis le portefeuille "
+"de KDE."
 
 #: src/desktop/wallet.cpp:61
 msgid "Cannot remove a saved certificate password."
@@ -1104,54 +1371,3 @@ msgstr "L’assistant des certificats nécessite les droits de root."
 #: src/helper/helper.cpp:54
 msgid "Untrusted package certificate data."
 msgstr "Données de certificat du paquet non approuvées."
-
-msgid ""
-"1. List catalogue\n"
-"2. List installed certificates\n"
-"3. Install group\n"
-"4. Remove group\n"
-"5. Status\n"
-"6. Import group into gpgsm (Kleopatra)\n"
-"7. Remove what was imported into gpgsm\n"
-"8. Confirm an imported root\n"
-"0. Exit\n"
-"Choice: "
-msgstr ""
-"1. Afficher le catalogue\n"
-"2. Afficher les certificats installés\n"
-"3. Installer un groupe\n"
-"4. Retirer un groupe\n"
-"5. État\n"
-"6. Importer un groupe dans gpgsm (Kleopatra)\n"
-"7. Retirer les éléments importés dans gpgsm\n"
-"8. Confirmer un certificat racine importé\n"
-"0. Quitter\n"
-"Choix : "
-
-msgid ""
-"1. List catalogue\n"
-"2. List installed certificates\n"
-"3. Install group\n"
-"4. Remove group\n"
-"5. Status\n"
-"0. Exit\n"
-"Choice: "
-msgstr ""
-"1. Afficher le catalogue\n"
-"2. Afficher les certificats installés\n"
-"3. Installer un groupe\n"
-"4. Retirer un groupe\n"
-"5. État\n"
-"0. Quitter\n"
-"Choix : "
-
-msgid ""
-"SHA-256: %1\n"
-"Issuer: %2\n"
-"Expires: %3\n"
-"%4"
-msgstr ""
-"SHA-256 : %1\n"
-"Émetteur : %2\n"
-"Expiration : %3\n"
-"%4"

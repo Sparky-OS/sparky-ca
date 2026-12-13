@@ -7,6 +7,8 @@
 # when changed, catalogue.json. REFRESH_ARGS passes extra options to the binary (a fixture
 # server in tests). This script holds no credentials and runs no git or gh command.
 set -eu
+# One language for the summary, and no locale notice from Qt in it.
+export LC_ALL=C.UTF-8
 binary=$1
 out=$2
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
@@ -40,11 +42,27 @@ if ! "$binary" --data data update --output "$out/catalogue.json" --download-dir 
     if [ "$roots" -eq 3 ]; then finish unpinned; fi
     finish failed
 fi
-rm -f "$out/error.txt"
+# What the verifier said on a success (a server address that answered without the file, and the one that served it)
+# goes into the summary too.
+said() {
+    if [ -s "$out/error.txt" ]; then
+        {
+            echo
+            echo "The verifier said:"
+            echo
+            echo '```'
+            cat "$out/error.txt"
+            echo '```'
+        } >> "$out/summary.md"
+    fi
+    rm -f "$out/error.txt"
+}
 if cmp -s "$out/catalogue.json" data/catalogue.json; then
     rm -f "$out/catalogue.json"
     echo "The catalogue is current: ITI's bundle verified and nothing changed." > "$out/summary.md"
+    said
     finish current
 fi
 python3 -I tools/catalogue-diff.py data/catalogue.json "$out/catalogue.json" > "$out/summary.md"
+said
 finish changed

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sparky-ca 2.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-29 20:47+0000\n"
+"POT-Creation-Date: 2026-12-13 21:27+0000\n"
 "PO-Revision-Date: 2026-10-14 00:00+0000\n"
 "Last-Translator: Claude Sonnet via Claude Code\n"
 "Language-Team: Polish; review by Paweł Pijanowski pending\n"
@@ -871,25 +871,41 @@ msgstr "Nie można obliczyć odcisku certyfikatu."
 msgid "Invalid certificate expiry."
 msgstr "Nieprawidłowa data ważności certyfikatu."
 
-#: src/core/download.cpp:18
+#: src/core/download.cpp:20
 msgid "Downloads require HTTPS."
 msgstr "Pobieranie wymaga HTTPS."
 
-#: src/core/download.cpp:24
+#: src/core/download.cpp:26
 msgid "Cannot parse TLS issuer chain."
 msgstr "Nie można przetworzyć łańcucha wystawcy TLS."
 
-#: src/core/download.cpp:43
+#: src/core/download.cpp:45
 msgid "TLS issuer does not chain to a trusted root."
 msgstr "Wystawca TLS nie prowadzi do zaufanego certyfikatu głównego."
 
-#: src/core/download.cpp:66
+#: src/core/download.cpp:78
 msgid "Download exceeds its size limit."
 msgstr "Pobieranie przekracza limit rozmiaru."
 
-#: src/core/download.cpp:68
+#: src/core/download.cpp:84
+msgid "HTTP %1, a redirect to %2"
+msgstr "HTTP %1, przekierowanie do %2"
+
+#: src/core/download.cpp:94 src/core/download.cpp:115
 msgid "HTTPS download failed: %1"
 msgstr "Pobieranie przez HTTPS nie powiodło się: %1"
+
+#: src/core/download.cpp:99
+msgid "%1 answered %2"
+msgstr "%1 odpowiedział: %2"
+
+#: src/core/download.cpp:109
+msgid "%1; its address %2 served %3."
+msgstr "%1; jego adres %2 udostępnił %3."
+
+#: src/core/download.cpp:112
+msgid "its address %1 answered %2"
+msgstr "jego adres %1 odpowiedział: %2"
 
 #: src/core/personal.cpp:25
 msgid "Cannot encode certificate."

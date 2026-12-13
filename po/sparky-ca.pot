@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: sparky-ca 2.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-29 20:47+0000\n"
+"POT-Creation-Date: 2026-12-13 21:27+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -778,24 +778,40 @@ msgstr ""
 msgid "Invalid certificate expiry."
 msgstr ""
 
-#: src/core/download.cpp:18
+#: src/core/download.cpp:20
 msgid "Downloads require HTTPS."
 msgstr ""
 
-#: src/core/download.cpp:24
+#: src/core/download.cpp:26
 msgid "Cannot parse TLS issuer chain."
 msgstr ""
 
-#: src/core/download.cpp:43
+#: src/core/download.cpp:45
 msgid "TLS issuer does not chain to a trusted root."
 msgstr ""
 
-#: src/core/download.cpp:66
+#: src/core/download.cpp:78
 msgid "Download exceeds its size limit."
 msgstr ""
 
-#: src/core/download.cpp:68
+#: src/core/download.cpp:84
+msgid "HTTP %1, a redirect to %2"
+msgstr ""
+
+#: src/core/download.cpp:94 src/core/download.cpp:115
 msgid "HTTPS download failed: %1"
+msgstr ""
+
+#: src/core/download.cpp:99
+msgid "%1 answered %2"
+msgstr ""
+
+#: src/core/download.cpp:109
+msgid "%1; its address %2 served %3."
+msgstr ""
+
+#: src/core/download.cpp:112
+msgid "its address %1 answered %2"
 msgstr ""
 
 #: src/core/personal.cpp:25

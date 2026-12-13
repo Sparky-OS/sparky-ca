@@ -1,6 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: sparky-ca 2.0.5\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 21:27+0000\n"
 "PO-Revision-Date: 2026-11-20 16:10-0300\n"
 "Last-Translator: Sparky Stereo OS\n"
 "Language-Team: Simplified Chinese\n"
@@ -75,6 +77,18 @@ msgid "One certificate"
 msgid_plural "%1 certificates"
 msgstr[0] "%1 份证书"
 
+#: qml/CertificatePage.qml:121
+msgid ""
+"SHA-256: %1\n"
+"Issuer: %2\n"
+"Expires: %3\n"
+"%4"
+msgstr ""
+"SHA-256：%1\n"
+"签发者：%2\n"
+"到期：%3\n"
+"%4"
+
 #: qml/CertificatePage.qml:127
 msgid "Open in Kleopatra"
 msgstr "在 Kleopatra 中打开"
@@ -88,7 +102,9 @@ msgid "Register Token Module…"
 msgstr "注册安全令牌模块…"
 
 #: qml/CertificatePage.qml:134
-msgid "A3 PINs are not stored. Install vendor middleware locally through APTus when required."
+msgid ""
+"A3 PINs are not stored. Install vendor middleware locally through APTus when "
+"required."
 msgstr "A3 PIN 不会保存。如有需要，请通过 APTus 在本机安装厂商提供的中间件。"
 
 #: qml/CertificatePage.qml:138
@@ -140,8 +156,12 @@ msgid "Close this browser before changing its NSS database."
 msgstr "更改此浏览器的 NSS 数据库前，请先关闭浏览器。"
 
 #: qml/CertificatePage.qml:157
-msgid "This changes system trust and requests administrator authorization. Expired and revoked catalogue entries are excluded."
-msgstr "此操作会更改系统信任设置，并请求管理员授权。证书目录中已过期或已吊销的条目不会安装。"
+msgid ""
+"This changes system trust and requests administrator authorization. Expired "
+"and revoked catalogue entries are excluded."
+msgstr ""
+"此操作会更改系统信任设置，并请求管理员授权。证书目录中已过期或已吊销的条目不"
+"会安装。"
 
 #: qml/CertificatePage.qml:158
 msgid "Choose Ed521 certificates when native chain verification is unavailable"
@@ -165,15 +185,22 @@ msgid "Preview"
 msgstr "预览"
 
 #: qml/CertificatePage.qml:174
-msgid "Okular can sign with a supported identity from this NSS directory. Browser TLS trust does not grant PDF certificate trust; that requires a separate S/MIME trust decision in NSS."
-msgstr "Okular 可以使用此 NSS 目录中受支持的身份签名。浏览器的 TLS 信任不会授予 PDF 证书信任。请在 NSS 中单独决定是否授予 S/MIME 信任。"
+msgid ""
+"Okular can sign with a supported identity from this NSS directory. Browser "
+"TLS trust does not grant PDF certificate trust; that requires a separate S/"
+"MIME trust decision in NSS."
+msgstr ""
+"Okular 可以使用此 NSS 目录中受支持的身份签名。浏览器的 TLS 信任不会授予 PDF "
+"证书信任。请在 NSS 中单独决定是否授予 S/MIME 信任。"
 
 #: qml/CertificatePage.qml:176
 msgid "Save A1 and NSS passwords in KDE Wallet"
 msgstr "将 A1 和 NSS 密码保存在 KDE 密码库中"
 
 #: qml/CertificatePage.qml:177
-msgid "Close the browser before import. Private keys remain in its NSS database. A3 PINs are never saved here."
+msgid ""
+"Close the browser before import. Private keys remain in its NSS database. A3 "
+"PINs are never saved here."
 msgstr "导入前请关闭浏览器。私钥会保留在其 NSS 数据库中。此处不会保存 A3 PIN。"
 
 #: qml/CertificatePage.qml:179
@@ -193,8 +220,15 @@ msgid "Kleopatra / GnuPG S/MIME"
 msgstr "Kleopatra / GnuPG S/MIME"
 
 #: qml/CertificatePage.qml:193
-msgid "Import the chosen group's certificates, with the chain up to their roots, into gpgsm so that Kleopatra and KMail see them. Nothing is trusted by importing. You decide about each root yourself, in Kleopatra or when gpgsm asks. Ed521 certificates are not imported because gpgsm cannot validate them."
-msgstr "将所选组的证书及其到根证书的证书链导入 gpgsm，以供 Kleopatra 和 KMail 使用。导入本身不授予信任。请在 Kleopatra 中或在 gpgsm 询问时自行决定是否信任每个根证书。gpgsm 无法验证 Ed521 证书，因此不会导入它们。"
+msgid ""
+"Import the chosen group's certificates, with the chain up to their roots, "
+"into gpgsm so that Kleopatra and KMail see them. Nothing is trusted by "
+"importing. You decide about each root yourself, in Kleopatra or when gpgsm "
+"asks. Ed521 certificates are not imported because gpgsm cannot validate them."
+msgstr ""
+"将所选组的证书及其到根证书的证书链导入 gpgsm，以供 Kleopatra 和 KMail 使用。"
+"导入本身不授予信任。请在 Kleopatra 中或在 gpgsm 询问时自行决定是否信任每个根"
+"证书。gpgsm 无法验证 Ed521 证书，因此不会导入它们。"
 
 #: qml/CertificatePage.qml:194
 msgid "Import Chosen Group"
@@ -217,8 +251,12 @@ msgid "Register a PKCS#11 module"
 msgstr "注册 PKCS#11 模块"
 
 #: qml/CertificatePage.qml:208
-msgid "Close the browser first. Choose the installed p11-kit proxy to expose configured token modules. Loading a module runs its code as your user."
-msgstr "请先关闭浏览器。选择已安装的 p11-kit 代理来提供已配置的安全令牌模块。加载模块会以您的用户身份运行其代码。"
+msgid ""
+"Close the browser first. Choose the installed p11-kit proxy to expose "
+"configured token modules. Loading a module runs its code as your user."
+msgstr ""
+"请先关闭浏览器。选择已安装的 p11-kit 代理来提供已配置的安全令牌模块。加载模块"
+"会以您的用户身份运行其代码。"
 
 #: qml/CertificatePage.qml:210
 msgid "Absolute path to p11-kit-proxy.so"
@@ -245,16 +283,30 @@ msgid "ICP-Brasil certificates, browser trust and personal certificates"
 msgstr "ICP-Brasil 证书、浏览器信任和个人证书"
 
 #: share/org.sparkylinux.sparkyca.metainfo.xml.in:9
-msgid "Sparky CA installs the certificate authorities of Brazil's ICP-Brasil in the system, in Waterfox, Firefox and Chromium, and keeps the groups you chose current."
-msgstr "Sparky CA 将巴西 ICP-Brasil 的证书颁发机构证书安装到系统以及 Waterfox、Firefox 和 Chromium 中，并保持您选择的证书组最新。"
+msgid ""
+"Sparky CA installs the certificate authorities of Brazil's ICP-Brasil in the "
+"system, in Waterfox, Firefox and Chromium, and keeps the groups you chose "
+"current."
+msgstr ""
+"Sparky CA 将巴西 ICP-Brasil 的证书颁发机构证书安装到系统以及 Waterfox、"
+"Firefox 和 Chromium 中，并保持您选择的证书组最新。"
 
 #: share/org.sparkylinux.sparkyca.metainfo.xml.in:10
-msgid "It shows every certificate with its issuer, expiry and state, imports your A1 certificate, registers your A3 token, and works on a plain text console as well as on the desktop."
-msgstr "它可显示每份证书的签发者、到期日期和状态，导入您的 A1 证书，注册您的 A3 安全令牌，并可在文本控制台和桌面中使用。"
+msgid ""
+"It shows every certificate with its issuer, expiry and state, imports your "
+"A1 certificate, registers your A3 token, and works on a plain text console "
+"as well as on the desktop."
+msgstr ""
+"它可显示每份证书的签发者、到期日期和状态，导入您的 A1 证书，注册您的 A3 安全"
+"令牌，并可在文本控制台和桌面中使用。"
 
 #: share/org.sparkylinux.sparkyca.metainfo.xml.in:11
-msgid "Every download is checked against ITI's published hash and pinned roots, and certificates revoked by their authority are never installed."
-msgstr "每项下载都会根据 ITI 公布的哈希值和固定的根证书进行校验。颁发机构已吊销的证书不会安装。"
+msgid ""
+"Every download is checked against ITI's published hash and pinned roots, and "
+"certificates revoked by their authority are never installed."
+msgstr ""
+"每项下载都会根据 ITI 公布的哈希值和固定的根证书进行校验。颁发机构已吊销的证书"
+"不会安装。"
 
 #: share/sparky-ca.desktop.in:3
 msgid "PJeOffice CA Certificates Installer"
@@ -325,7 +377,9 @@ msgid "Derived system bundle; redirects the updater for isolated tests."
 msgstr "派生的系统证书包，用于在隔离测试中重定向更新程序。"
 
 #: src/cli/main.cpp:107
-msgid "Operate on this NSS database instead of the system store. Close its browser first."
+msgid ""
+"Operate on this NSS database instead of the system store. Close its browser "
+"first."
 msgstr "使用此 NSS 数据库代替系统存储区。请先关闭使用该数据库的浏览器。"
 
 #: src/cli/main.cpp:108
@@ -341,8 +395,11 @@ msgid "GnuPG certificate directory."
 msgstr "GnuPG 证书目录。"
 
 #: src/cli/main.cpp:111
-msgid "Choose E-521 certificates despite unavailable Linux chain verification; requires programs with their own E-521 code."
-msgstr "即使 Linux 无法验证证书链，也选择 E-521 证书。需要自带 E-521 实现的程序。"
+msgid ""
+"Choose E-521 certificates despite unavailable Linux chain verification; "
+"requires programs with their own E-521 code."
+msgstr ""
+"即使 Linux 无法验证证书链，也选择 E-521 证书。需要自带 E-521 实现的程序。"
 
 #: src/cli/main.cpp:112
 msgid "TLS trust root for an isolated HTTPS fixture."
@@ -373,11 +430,14 @@ msgid "Write refreshed catalogue here."
 msgstr "将刷新后的证书目录写入此处。"
 
 #: src/cli/main.cpp:119
-msgid "Keep the downloaded bundle and its SHA-512 here, as received, so a failed refresh can be examined."
+msgid ""
+"Keep the downloaded bundle and its SHA-512 here, as received, so a failed "
+"refresh can be examined."
 msgstr "将下载的证书包及其 SHA-512 值原样保存在此处，以便检查刷新失败的原因。"
 
 #: src/cli/main.cpp:120
-msgid "Machine state: refreshed catalogue, revocation answers and update status."
+msgid ""
+"Machine state: refreshed catalogue, revocation answers and update status."
 msgstr "本机状态：已刷新的证书目录、吊销查询结果和更新状态。"
 
 #: src/cli/main.cpp:121
@@ -401,8 +461,58 @@ msgid "Do not use the Internet in an automatic update."
 msgstr "自动更新时不使用互联网。"
 
 #: src/cli/main.cpp:127
-msgid "list [installed], groups, install <group>, remove <group|all>, update, auto <status|enable|disable|run>, status, profiles, preview <file>, import <file>, tokens, register-token <module>, unregister-token, gpgsm-import <group>, gpgsm-remove <group|all>, gpgsm-status, gpgsm-confirm"
-msgstr "list [installed], groups, install <group>, remove <group|all>, update, auto <status|enable|disable|run>, status, profiles, preview <file>, import <file>, tokens, register-token <module>, unregister-token, gpgsm-import <group>, gpgsm-remove <group|all>, gpgsm-status, gpgsm-confirm"
+msgid ""
+"list [installed], groups, install <group>, remove <group|all>, update, auto "
+"<status|enable|disable|run>, status, profiles, preview <file>, import "
+"<file>, tokens, register-token <module>, unregister-token, gpgsm-import "
+"<group>, gpgsm-remove <group|all>, gpgsm-status, gpgsm-confirm"
+msgstr ""
+"list [installed], groups, install <group>, remove <group|all>, update, auto "
+"<status|enable|disable|run>, status, profiles, preview <file>, import "
+"<file>, tokens, register-token <module>, unregister-token, gpgsm-import "
+"<group>, gpgsm-remove <group|all>, gpgsm-status, gpgsm-confirm"
+
+#: src/cli/main.cpp:146
+msgid ""
+"1. List catalogue\n"
+"2. List installed certificates\n"
+"3. Install group\n"
+"4. Remove group\n"
+"5. Status\n"
+"6. Import group into gpgsm (Kleopatra)\n"
+"7. Remove what was imported into gpgsm\n"
+"8. Confirm an imported root\n"
+"0. Exit\n"
+"Choice: "
+msgstr ""
+"1. 列出证书目录\n"
+"2. 列出已安装的证书\n"
+"3. 安装证书组\n"
+"4. 移除证书组\n"
+"5. 状态\n"
+"6. 将证书组导入 gpgsm (Kleopatra)\n"
+"7. 移除导入到 gpgsm 的内容\n"
+"8. 确认已导入的根证书\n"
+"0. 退出\n"
+"选择： "
+
+#: src/cli/main.cpp:147
+msgid ""
+"1. List catalogue\n"
+"2. List installed certificates\n"
+"3. Install group\n"
+"4. Remove group\n"
+"5. Status\n"
+"0. Exit\n"
+"Choice: "
+msgstr ""
+"1. 列出证书目录\n"
+"2. 列出已安装的证书\n"
+"3. 安装证书组\n"
+"4. 移除证书组\n"
+"5. 状态\n"
+"0. 退出\n"
+"选择： "
 
 #: src/cli/main.cpp:153
 msgid "Group: "
@@ -413,8 +523,11 @@ msgid "Specify one group."
 msgstr "请指定一个证书组。"
 
 #: src/cli/main.cpp:181
-msgid "NSS installations exclude Ed521 and Ed448 entries because NSS cannot import their key types."
-msgstr "NSS 无法导入 Ed521 和 Ed448 的密钥类型，因此安装到 NSS 时会跳过这些条目。"
+msgid ""
+"NSS installations exclude Ed521 and Ed448 entries because NSS cannot import "
+"their key types."
+msgstr ""
+"NSS 无法导入 Ed521 和 Ed448 的密钥类型，因此安装到 NSS 时会跳过这些条目。"
 
 #: src/cli/main.cpp:185
 msgid "E-521 entries are skipped. Use --allow-e521 to choose them explicitly."
@@ -449,12 +562,17 @@ msgid "Specify one root group."
 msgstr "请指定一个根证书组。"
 
 #: src/cli/main.cpp:222 src/desktop/manager.cpp:347
-msgid "Trust entries that version 2.0.0 added to gpgsm without asking were removed."
+msgid ""
+"Trust entries that version 2.0.0 added to gpgsm without asking were removed."
 msgstr "已移除 2.0.0 版在没有询问时添加到 gpgsm 的信任条目。"
 
 #: src/cli/main.cpp:223
-msgid "Imported certificates are not trusted yet. Run gpgsm-confirm, or use Kleopatra's Trust Root Certificate, to decide."
-msgstr "导入的证书尚未获得信任。请运行 gpgsm-confirm，或用 Kleopatra 的信任根证书功能作出决定。"
+msgid ""
+"Imported certificates are not trusted yet. Run gpgsm-confirm, or use "
+"Kleopatra's Trust Root Certificate, to decide."
+msgstr ""
+"导入的证书尚未获得信任。请运行 gpgsm-confirm，或用 Kleopatra 的信任根证书功能"
+"作出决定。"
 
 #: src/cli/main.cpp:228 src/desktop/manager.cpp:364
 msgid "No imported root is waiting for your confirmation."
@@ -489,7 +607,9 @@ msgid "Cannot create the configuration folder."
 msgstr "无法创建配置文件夹。"
 
 #: src/core/automation.cpp:89
-msgid "Automatic certificate updates are turned off. Remove this file or run: sparky-ca auto enable\n"
+msgid ""
+"Automatic certificate updates are turned off. Remove this file or run: "
+"sparky-ca auto enable\n"
 msgstr "自动证书更新已关闭。请移除此文件或运行：sparky-ca auto enable\n"
 
 #: src/core/automation.cpp:98 src/core/automation.cpp:144
@@ -526,7 +646,8 @@ msgstr "%1：已移除 %2（%3）"
 
 #: src/core/automation.cpp:128
 msgid "%2: one new E-521 certificate needs your choice and was not installed."
-msgid_plural "%2: %1 new E-521 certificates need your choice and were not installed."
+msgid_plural ""
+"%2: %1 new E-521 certificates need your choice and were not installed."
 msgstr[0] "%2：有 %1 份新的 E-521 证书需要您决定，尚未安装。"
 
 #: src/core/automation.cpp:129
@@ -546,7 +667,8 @@ msgid "The catalogue has not been refreshed for %1 days."
 msgstr "证书目录已有 %1 天未刷新。"
 
 #: src/core/automation.cpp:186
-msgid "The catalogue has never been refreshed from the Internet on this machine."
+msgid ""
+"The catalogue has never been refreshed from the Internet on this machine."
 msgstr "此设备从未通过互联网刷新证书目录。"
 
 #: src/core/automation.cpp:209
@@ -570,8 +692,13 @@ msgid "No pinned roots."
 msgstr "未固定任何根证书。"
 
 #: src/core/catalogue.cpp:62
-msgid "Chain signature not verifiable on Linux (E-521). Linux's crypto libraries cannot use E-521 yet; these certificates help only programs that carry their own E-521 code."
-msgstr "Linux 无法验证证书链的签名 (E-521)。Linux 加密库尚不能使用 E-521。这些证书只适用于自带 E-521 实现的程序。"
+msgid ""
+"Chain signature not verifiable on Linux (E-521). Linux's crypto libraries "
+"cannot use E-521 yet; these certificates help only programs that carry their "
+"own E-521 code."
+msgstr ""
+"Linux 无法验证证书链的签名 (E-521)。Linux 加密库尚不能使用 E-521。这些证书只"
+"适用于自带 E-521 实现的程序。"
 
 #: src/core/catalogue.cpp:76
 msgid "Root is not pinned: %1"
@@ -689,25 +816,41 @@ msgstr "无法计算证书指纹。"
 msgid "Invalid certificate expiry."
 msgstr "证书到期日期无效。"
 
-#: src/core/download.cpp:18
+#: src/core/download.cpp:20
 msgid "Downloads require HTTPS."
 msgstr "下载必须使用 HTTPS。"
 
-#: src/core/download.cpp:24
+#: src/core/download.cpp:26
 msgid "Cannot parse TLS issuer chain."
 msgstr "无法解析 TLS 签发者链。"
 
-#: src/core/download.cpp:43
+#: src/core/download.cpp:45
 msgid "TLS issuer does not chain to a trusted root."
 msgstr "TLS 签发者的证书链未连接到受信任的根证书。"
 
-#: src/core/download.cpp:66
+#: src/core/download.cpp:78
 msgid "Download exceeds its size limit."
 msgstr "下载内容超出大小限制。"
 
-#: src/core/download.cpp:68
+#: src/core/download.cpp:84
+msgid "HTTP %1, a redirect to %2"
+msgstr "HTTP %1，重定向到 %2"
+
+#: src/core/download.cpp:94 src/core/download.cpp:115
 msgid "HTTPS download failed: %1"
 msgstr "HTTPS 下载失败：%1"
+
+#: src/core/download.cpp:99
+msgid "%1 answered %2"
+msgstr "%1 的应答：%2"
+
+#: src/core/download.cpp:109
+msgid "%1; its address %2 served %3."
+msgstr "%1；其地址 %2 提供了 %3。"
+
+#: src/core/download.cpp:112
+msgid "its address %1 answered %2"
+msgstr "其地址 %1 的应答：%2"
 
 #: src/core/personal.cpp:25
 msgid "Cannot encode certificate."
@@ -738,7 +881,8 @@ msgid "Cannot create NSS database directory."
 msgstr "无法创建 NSS 数据库目录。"
 
 #: src/core/personal.cpp:133
-msgid "Expected a PKCS#12 identity with its matching private key and passphrase."
+msgid ""
+"Expected a PKCS#12 identity with its matching private key and passphrase."
 msgstr "应提供含有匹配私钥和口令的 PKCS#12 身份。"
 
 #: src/core/personal.cpp:138
@@ -985,8 +1129,11 @@ msgid "Last automatic update: %1. Everything is current."
 msgstr "上次自动更新：%1。当前已是最新状态。"
 
 #: src/desktop/manager.cpp:84
-msgid "Last automatic update: %1. It needs your attention: see the system journal or run sparky-ca auto status."
-msgstr "上次自动更新：%1。需要您处理，请查看系统日志或运行 sparky-ca auto status。"
+msgid ""
+"Last automatic update: %1. It needs your attention: see the system journal "
+"or run sparky-ca auto status."
+msgstr ""
+"上次自动更新：%1。需要您处理，请查看系统日志或运行 sparky-ca auto status。"
 
 #: src/desktop/manager.cpp:114
 msgid "Automatic certificate updates are off."
@@ -1001,7 +1148,9 @@ msgid "Choose an existing browser profile."
 msgstr "请选择现有的浏览器配置。"
 
 #: src/desktop/manager.cpp:150
-msgid "Ed448 validates through OpenSSL. NSS cannot import this key type, so browser installations exclude it."
+msgid ""
+"Ed448 validates through OpenSSL. NSS cannot import this key type, so browser "
+"installations exclude it."
 msgstr "OpenSSL 可以验证 Ed448。NSS 无法导入此类密钥，因此不会在浏览器中安装。"
 
 #: src/desktop/manager.cpp:233
@@ -1009,8 +1158,12 @@ msgid "System certificate store updated. Restart applications to reload trust."
 msgstr "系统证书存储区已更新。请重启应用程序以重新加载信任设置。"
 
 #: src/desktop/manager.cpp:249
-msgid "Browser certificate store updated. Ed521 and Ed448 entries stay listed but are excluded because NSS does not support their key types."
-msgstr "浏览器证书存储区已更新。Ed521 和 Ed448 条目仍会列出，但因 NSS 不支持其密钥类型而不会安装。"
+msgid ""
+"Browser certificate store updated. Ed521 and Ed448 entries stay listed but "
+"are excluded because NSS does not support their key types."
+msgstr ""
+"浏览器证书存储区已更新。Ed521 和 Ed448 条目仍会列出，但因 NSS 不支持其密钥类"
+"型而不会安装。"
 
 #: src/desktop/manager.cpp:261
 msgid "Preview does not establish trust. Revocation status is unknown."
@@ -1021,7 +1174,9 @@ msgid "Choose a local PKCS#12 file and browser profile."
 msgstr "请选择本地 PKCS#12 文件和浏览器配置。"
 
 #: src/desktop/manager.cpp:282
-msgid "Personal certificate imported. Choose this NSS directory in Okular's PDF certificate settings."
+msgid ""
+"Personal certificate imported. Choose this NSS directory in Okular's PDF "
+"certificate settings."
 msgstr "个人证书已导入。请在 Okular 的 PDF 证书设置中选择此 NSS 目录。"
 
 #: src/desktop/manager.cpp:303
@@ -1029,23 +1184,39 @@ msgid "Saved certificate passwords removed."
 msgstr "保存的证书密码已移除。"
 
 #: src/desktop/manager.cpp:313
-msgid "A3 PINs are not saved. Token retry limits and authentication policy apply. SafeSign or SafeNet middleware, when required, is installed on your machine through APTus."
-msgstr "A3 PIN 不会保存。安全令牌的重试次数和认证策略仍然生效。需要 SafeSign 或 SafeNet 中间件时，可通过 APTus 安装到此设备。"
+msgid ""
+"A3 PINs are not saved. Token retry limits and authentication policy apply. "
+"SafeSign or SafeNet middleware, when required, is installed on your machine "
+"through APTus."
+msgstr ""
+"A3 PIN 不会保存。安全令牌的重试次数和认证策略仍然生效。需要 SafeSign 或 "
+"SafeNet 中间件时，可通过 APTus 安装到此设备。"
 
 #: src/desktop/manager.cpp:323
 msgid "PKCS#11 module registered for this browser profile."
 msgstr "已为此浏览器配置注册 PKCS#11 模块。"
 
 #: src/desktop/manager.cpp:346
-msgid "Certificates imported for Kleopatra. They are not trusted until you confirm each root in Kleopatra or in gpgsm. Ed521 entries stay listed but are not imported because gpgsm cannot validate them."
-msgstr "已导入供 Kleopatra 使用的证书。只有在 Kleopatra 或 gpgsm 中确认各个根证书后才会信任。Ed521 条目仍会列出，但 gpgsm 无法验证它们，因此不会导入。"
+msgid ""
+"Certificates imported for Kleopatra. They are not trusted until you confirm "
+"each root in Kleopatra or in gpgsm. Ed521 entries stay listed but are not "
+"imported because gpgsm cannot validate them."
+msgstr ""
+"已导入供 Kleopatra 使用的证书。只有在 Kleopatra 或 gpgsm 中确认各个根证书后才"
+"会信任。Ed521 条目仍会列出，但 gpgsm 无法验证它们，因此不会导入。"
 
 #: src/desktop/manager.cpp:355
-msgid "Certificates that Sparky CA imported into gpgsm were removed. Trust you confirmed yourself stays in gpgsm's trust list until you remove it in Kleopatra."
-msgstr "已移除 Sparky CA 导入到 gpgsm 的证书。您自己确认的信任仍保留在 gpgsm 的信任列表中，直到您在 Kleopatra 中移除。"
+msgid ""
+"Certificates that Sparky CA imported into gpgsm were removed. Trust you "
+"confirmed yourself stays in gpgsm's trust list until you remove it in "
+"Kleopatra."
+msgstr ""
+"已移除 Sparky CA 导入到 gpgsm 的证书。您自己确认的信任仍保留在 gpgsm 的信任列"
+"表中，直到您在 Kleopatra 中移除。"
 
 #: src/desktop/manager.cpp:372
-msgid "gpgsm asked about each imported root. Your answers are in its trust list."
+msgid ""
+"gpgsm asked about each imported root. Your answers are in its trust list."
 msgstr "gpgsm 已询问每个导入的根证书。您的决定已记录在它的信任列表中。"
 
 #: src/desktop/manager.cpp:378
@@ -1053,7 +1224,9 @@ msgid "Kleopatra is not installed."
 msgstr "未安装 Kleopatra。"
 
 #: src/desktop/manager.cpp:390
-msgid "Our PKCS#11 module registration was removed. Token certificates remain on the token."
+msgid ""
+"Our PKCS#11 module registration was removed. Token certificates remain on "
+"the token."
 msgstr "已取消 Sparky CA 注册的 PKCS#11 模块。安全令牌中的证书仍保存在令牌中。"
 
 #: src/desktop/manager.cpp:403
@@ -1101,54 +1274,3 @@ msgstr "证书辅助程序需要 root 权限。"
 #: src/helper/helper.cpp:54
 msgid "Untrusted package certificate data."
 msgstr "软件包中的证书数据不受信任。"
-
-msgid ""
-"1. List catalogue\n"
-"2. List installed certificates\n"
-"3. Install group\n"
-"4. Remove group\n"
-"5. Status\n"
-"6. Import group into gpgsm (Kleopatra)\n"
-"7. Remove what was imported into gpgsm\n"
-"8. Confirm an imported root\n"
-"0. Exit\n"
-"Choice: "
-msgstr ""
-"1. 列出证书目录\n"
-"2. 列出已安装的证书\n"
-"3. 安装证书组\n"
-"4. 移除证书组\n"
-"5. 状态\n"
-"6. 将证书组导入 gpgsm (Kleopatra)\n"
-"7. 移除导入到 gpgsm 的内容\n"
-"8. 确认已导入的根证书\n"
-"0. 退出\n"
-"选择： "
-
-msgid ""
-"1. List catalogue\n"
-"2. List installed certificates\n"
-"3. Install group\n"
-"4. Remove group\n"
-"5. Status\n"
-"0. Exit\n"
-"Choice: "
-msgstr ""
-"1. 列出证书目录\n"
-"2. 列出已安装的证书\n"
-"3. 安装证书组\n"
-"4. 移除证书组\n"
-"5. 状态\n"
-"0. 退出\n"
-"选择： "
-
-msgid ""
-"SHA-256: %1\n"
-"Issuer: %2\n"
-"Expires: %3\n"
-"%4"
-msgstr ""
-"SHA-256：%1\n"
-"签发者：%2\n"
-"到期：%3\n"
-"%4"
